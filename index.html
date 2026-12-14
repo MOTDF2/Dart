@@ -137,7 +137,7 @@ body.ingame nav.tabbar{display:none;}
 .selp .grow{flex:1;}
 .selp .mv{width:36px;height:36px;border-radius:18px;background:var(--surface2);flex:none;}
 .colors{display:flex;gap:10px;flex-wrap:wrap;}
-.colors button{width:40px;height:40px;border-radius:20px;border:3px solid transparent;}
+.colors button{width:42px;height:42px;border-radius:20px;border:3px solid transparent;}
 .colors button.on{border-color:var(--text);}
 .chart{width:100%;height:auto;display:block;}
 .legrow td{font-variant-numeric:tabular-nums;}
@@ -239,11 +239,12 @@ const Storage = {
 };
 const APP_ID = 'dart-zuhause', BACKUP_VERSION = 2;
 const K_PLAYERS = 'players', K_GAMES = 'games', K_SETTINGS = 'settings';
-const COLORS = ['#1B6E45','#C8102E','#2F6FDB','#B5652D','#7A3FB0','#0E8C8C','#D4A017','#555B66'];
+const COLORS = ['#1B6E45','#C8102E','#2F6FDB','#B5652D','#7A3FB0','#0E8C8C','#D4A017','#555B66',
+  '#E4572E','#E83E8C','#00A6ED','#6A994E','#F4A261','#5E4AE3','#8B1E3F','#1F2937'];
 const IMPOSSIBLE = new Set([163,166,169,172,173,175,176,178,179]);
 
 function defaultSettings(){
-  return { inputMode:'total', askDouble:true, speak:false, lastMode:'x01', modeCfg:{}, backupDays:180, lastBackup:null, firstUse:Date.now(),
+  return { inputMode:'total', askDouble:true, speak:false, keepAwake:true, lastMode:'x01', modeCfg:{}, backupDays:180, lastBackup:null, firstUse:Date.now(),
     lastCfg:{ start:501, inRule:'single', outRule:'double', legsBo:1, setsBo:1 } };
 }
 let players = [], games = [], settings = defaultSettings();
@@ -636,8 +637,20 @@ function heatmapSvg(c){
 }
 
 /* ===== Navigation ===== */
+/* ===== Display wach halten (Screen Wake Lock, iOS ab 18.4 auch als Homescreen-App) ===== */
+let wakeLock = null, wakeBusy = false;
+async function updateWakeLock(){
+  const g = activeGameId ? curGame() : null;
+  const want = !!(settings.keepAwake && g && g.status === 'running' && document.visibilityState === 'visible' && 'wakeLock' in navigator);
+  if (want && !wakeLock && !wakeBusy){
+    wakeBusy = true;
+    try { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); }
+    catch(e){ wakeLock = null; console.warn('WakeLock', e && e.name); }
+    wakeBusy = false;
+  } else if (!want && wakeLock){ const l = wakeLock; wakeLock = null; try { await l.release(); } catch(e){} }
+}
 function showTab(tab){
-  currentTab = tab; activeGameId = null;
+  currentTab = tab; activeGameId = null; updateWakeLock();
   document.body.classList.remove('ingame');
   ['play','players','stats','settings','game'].forEach(v => $('view-' + v).hidden = v !== tab);
   document.querySelectorAll('nav.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
@@ -849,6 +862,7 @@ function renderSettings(){
     '<div class="sectitle">Spiel</div><div class="list">' +
     '<div class="switch"><div>Standard-Eingabe</div><div class="seg"><button data-act="setInput" data-mode="total" class="' + (settings.inputMode === 'total' ? 'on' : '') + '">Gesamt</button><button data-act="setInput" data-mode="dart" class="' + (settings.inputMode === 'dart' ? 'on' : '') + '">Pro Pfeil</button></div></div>' +
     tg('toggleAskDouble', settings.askDouble, 'Pfeile aufs Doppel nachfragen', 'Nur bei Gesamtpunkten: beim Finish und bei Rest bis 50. Nötig für die Checkout-Quote.') +
+    tg('toggleAwake', settings.keepAwake, 'Display wach halten', 'Solange ein Spiel läuft, schaltet der Bildschirm nicht ab. iPhone: ab iOS 18.4.') +
     tg('toggleSpeak', settings.speak, 'Punkte ansagen (X01)', 'Sprachausgabe des Geräts. Ob sie offline funktioniert, hängt vom Gerät ab.') + '</div>' +
     '<div class="sectitle">App</div><div class="card small"><div id="verLabel" class="muted">Version …</div></div>';
   showVersion();
@@ -1001,6 +1015,7 @@ function doneCard(g, st){
 }
 function renderGame(){
   const g = curGame(); if (!g) return;
+  updateWakeLock();
   if (modeOf(g) !== 'x01'){ renderGenGame(g); return; }
   const st = replay(g), cfg = g.cfg;
   $('topTitle').textContent = cfg.start + ' · ' + (cfg.setsBo > 1 ? 'Set ' + st.setNo + ' · ' : '') + 'Leg ' + st.legNo;
@@ -1221,6 +1236,7 @@ const ACTIONS = {
   saveBackupDays: () => { const v = parseInt(String($('backupDays').value).replace(/\D/g, ''), 10); if (!(v >= 1 && v <= 3650)){ toast('1 bis 3650 Tage'); return; } settings.backupDays = v; saveSettings(); toast('Erinnerung alle ' + v + ' Tage'); },
   setInput: b => { settings.inputMode = b.dataset.mode; saveSettings(); renderSettings(); },
   toggleAskDouble: () => { settings.askDouble = !settings.askDouble; saveSettings(); renderSettings(); },
+  toggleAwake: () => { settings.keepAwake = !settings.keepAwake; saveSettings(); renderSettings(); if (settings.keepAwake && !('wakeLock' in navigator)) toast('Von diesem Gerät nicht unterstützt'); },
   toggleSpeak: () => { settings.speak = !settings.speak; saveSettings(); renderSettings(); if (settings.speak) say('Hundertachtzig'); },
   ngMode: b => { setNgMode(b.dataset.v); renderNewGame(); },
   ngOpt: b => { const v = b.dataset.v; ng.opts[b.dataset.k] = isNaN(Number(v)) ? v : Number(v); renderNewGame(); },
@@ -1282,7 +1298,7 @@ measureBars();
 window.addEventListener('resize', measureBars);
 window.addEventListener('orientationchange', () => setTimeout(measureBars, 150));
 window.addEventListener('pageshow', measureBars);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') measureBars(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') measureBars(); updateWakeLock(); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureBars);
 function fixFixedLayoutAfterKeyboard(){ window.scrollTo(0, window.scrollY); document.body.style.display = 'none'; void document.body.offsetHeight; document.body.style.display = ''; }
 document.addEventListener('focusout', e => { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) setTimeout(fixFixedLayoutAfterKeyboard, 50); });

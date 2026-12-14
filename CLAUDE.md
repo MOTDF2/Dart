@@ -4,7 +4,7 @@ Private Offline-PWA zum Zählen von Dartspielen zuhause, mit Spielerprofilen und
 
 - Repository: https://github.com/MOTDF2/Dart (öffentlich)
 - Hosting-URL: https://motdf2.github.io/Dart/
-- Stand: Phase 1–3, Version 2 (CACHE_NAME `dart-zuhause-v2`)
+- Stand: Phase 1–3, Version 3 (CACHE_NAME `dart-zuhause-v3`)
 
 ## Dateien
 | Datei | Zweck |
@@ -29,7 +29,7 @@ Private Offline-PWA zum Zählen von Dartspielen zuhause, mit Spielerprofilen und
   - Aufnahme pro Pfeil: `{d:[[segment, multiplikator], ...]}` – Segment 0 = Miss, 25 = Bull-Ring (m=2 → Bull 50)
   - Aufnahme Gesamt: `{t:punkte, fd?:pfeile beim Finish, dd?:pfeile aufs Doppel}`
   - Andere Modi: `cfg` = Optionen des Modus (siehe `MODES[..].fields`), Killer zusätzlich `cfg.numbers {playerId: zahl}`. Aufnahmen `{d:[...]}`; Count Up auch `{t}`; Checkout-Training `{t:rest, res:0–3}` (`nextTarget` = aktueller Rest); 121 `{res:0|3|6|9}`.
-- `settings`: `{inputMode, askDouble, speak, backupDays (Standard 180), lastBackup, firstUse, lastCfg, lastMode, modeCfg{mode:opts}, lastOrder}`
+- `settings`: `{inputMode, askDouble, speak, keepAwake (Standard true), backupDays (Standard 180), lastBackup, firstUse, lastCfg, lastMode, modeCfg{mode:opts}, lastOrder}`
 
 **Wichtig:** Spielstand, Legs, Sets, Bust usw. werden nie gespeichert, sondern immer per `replay(game)` (X01) bzw. `replayGen(game)` (übrige Modi, Engine in `MODES`) aus `turns` neu berechnet. Neuer Modus = Eintrag in `MODES` (init, dart/total, turnStart/turnEnd, maxRounds, isOut, score, main, sub, pad) plus `MODE_ORDER` und `MODE_METRICS`. Undo = letzte Aufnahme entfernen. Statistiken werden ebenso aus den Aufnahmen berechnet (`collectStats`).
 
@@ -56,6 +56,8 @@ JSON `{app:'dart-zuhause', version:2, exported, players, games, settings}` (v2 s
 - Siegquote der weiteren Modi ohne Solo-Spiele. Trefferbild nur aus Pfeil-Eingabe mit vollem Tastenfeld (X01, Cricket, Halve-It, Count Up).
 
 ## iOS
+- Display wach halten: Screen Wake Lock API (`updateWakeLock`), aktiv nur bei laufendem Spiel in der Spielansicht; wird bei Rückkehr in die App neu angefordert. In der iPhone-Homescreen-App erst ab iOS 18.4 (WebKit-Bug 254545), ältere iOS ohne Wirkung.
+- Spielerfarben: 16 Farben in `COLORS` (Reihenfolge nicht ändern, neue nur anhängen).
 Layout nach Skill Anhang A (fixe Kopfzeile, fixe Fusszeile bzw. Eingabefeld `#pad`, Höhen per JS gemessen, Sheets auf visualViewport). Status-Bar `default`.
 
 ## Offene Punkte
