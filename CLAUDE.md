@@ -4,7 +4,7 @@ Private Offline-PWA zum Zählen von Dartspielen zuhause, mit Spielerprofilen und
 
 - Repository: https://github.com/MOTDF2/Dart (öffentlich)
 - Hosting-URL: https://motdf2.github.io/Dart/
-- Stand: Phase 1, Version 1 (CACHE_NAME `dart-zuhause-v1`)
+- Stand: Phase 1–3, Version 2 (CACHE_NAME `dart-zuhause-v2`)
 
 ## Dateien
 | Datei | Zweck |
@@ -22,16 +22,19 @@ Private Offline-PWA zum Zählen von Dartspielen zuhause, mit Spielerprofilen und
 4. Git: Branch → PR → selbst mergen (sobald Repo erreichbar). Commit-Nachricht deutsch mit Version.
 
 ## Datenmodell (IndexedDB `dart-zuhause-db`, Store `kv` – Namen NIE ändern)
-- `players`: `[{id, name, color, archived, created}]`
-- `games`: `[{id, mode:'x01', cfg:{start, inRule:'single'|'double', outRule:'double'|'master'|'single', legsBo, setsBo}, players:[ids in Wurfreihenfolge], turns:[...], pending:[[s,m]...], inputMode:'total'|'dart', status:'running'|'done'|'aborted', winner, created, updated, ended}]`
+- `players`: `[{id, name, color, archived, created, guest?}]` – Gäste: `guest:true, archived:true`, nicht in Spielerliste/Ranglisten
+- `games`: `[{id, mode, cfg, players, turns, pending, inputMode, status, winner, created, updated, ended, nextTarget?}]`
+  - `mode`: `x01`, `cricket`, `atc`, `killer`, `shanghai`, `halveit`, `countup`, `bobs27`, `cotrain`, `g121` (fehlt = `x01`)
+  - X01: `cfg:{start, inRule:'single'|'double', outRule:'double'|'master'|'single', legsBo, setsBo}, players:[ids in Wurfreihenfolge], turns:[...], pending:[[s,m]...], inputMode:'total'|'dart', status:'running'|'done'|'aborted', winner, created, updated, ended}]`
   - Aufnahme pro Pfeil: `{d:[[segment, multiplikator], ...]}` – Segment 0 = Miss, 25 = Bull-Ring (m=2 → Bull 50)
   - Aufnahme Gesamt: `{t:punkte, fd?:pfeile beim Finish, dd?:pfeile aufs Doppel}`
-- `settings`: `{inputMode, askDouble, backupDays (Standard 180), lastBackup, firstUse, lastCfg}`
+  - Andere Modi: `cfg` = Optionen des Modus (siehe `MODES[..].fields`), Killer zusätzlich `cfg.numbers {playerId: zahl}`. Aufnahmen `{d:[...]}`; Count Up auch `{t}`; Checkout-Training `{t:rest, res:0–3}` (`nextTarget` = aktueller Rest); 121 `{res:0|3|6|9}`.
+- `settings`: `{inputMode, askDouble, speak, backupDays (Standard 180), lastBackup, firstUse, lastCfg, lastMode, modeCfg{mode:opts}, lastOrder}`
 
-**Wichtig:** Spielstand, Legs, Sets, Bust usw. werden nie gespeichert, sondern immer per `replay(game)` aus `turns` neu berechnet. Undo = letzte Aufnahme entfernen. Statistiken werden ebenso aus den Aufnahmen berechnet (`collectStats`).
+**Wichtig:** Spielstand, Legs, Sets, Bust usw. werden nie gespeichert, sondern immer per `replay(game)` (X01) bzw. `replayGen(game)` (übrige Modi, Engine in `MODES`) aus `turns` neu berechnet. Neuer Modus = Eintrag in `MODES` (init, dart/total, turnStart/turnEnd, maxRounds, isOut, score, main, sub, pad) plus `MODE_ORDER` und `MODE_METRICS`. Undo = letzte Aufnahme entfernen. Statistiken werden ebenso aus den Aufnahmen berechnet (`collectStats`).
 
 ## Backup-Format
-JSON `{app:'dart-zuhause', version:1, exported, players, games, settings}`. Import prüft `app` und `version`, überspringt fehlerhafte Einträge, fragt vor dem Ersetzen. `lastBackup` des Geräts bleibt beim Import erhalten.
+JSON `{app:'dart-zuhause', version:2, exported, players, games, settings}` (v2 seit den weiteren Modi; v1 wird weiterhin gelesen). Import prüft `app` und `version`, überspringt fehlerhafte Einträge, fragt vor dem Ersetzen. `lastBackup` des Geräts bleibt beim Import erhalten.
 
 ## Fachregeln
 - Legs/Sets als «Best of N» → zum Sieg nötig `floor(N/2)+1`. Leg-Anwurf rotiert mit jedem Leg.
@@ -42,10 +45,19 @@ JSON `{app:'dart-zuhause', version:1, exported, players, games, settings}`. Impo
 - Checkout-Quote = Finishes ÷ Pfeile aufs Doppel. Pro Pfeil automatisch (Doppelchance = Rest gerade ≤ 40 oder 50). Bei Gesamteingabe Nachfrage beim Finish und bei Rest ≤ 50 (abschaltbar); Aufnahmen ohne Angabe zählen nicht. Näherung: Doppelversuche bei Rest > 50 innerhalb einer Gesamtaufnahme werden nicht erfasst.
 - Abgebrochene Partien («Statistik behalten») zählen für Average usw., nicht für Spiele/Siege.
 - Spieler werden archiviert statt gelöscht.
+- Weitere Modi immer 1 Leg. Regeln stehen im Modus-Eintrag (`rules`) und in der App (Neues Spiel, Menü ⋯ → Regeln). Gregi hat die Regeln nicht einzeln abgenommen; gewählte Standardregeln:
+  - Cricket: 15–20 + Bull, 3 Marks schliessen; Standard/No Score/Cut-Throat; optionales Rundenlimit, danach entscheiden Punkte. MPR = Marks ÷ Pfeile × 3 (alle Marks inkl. Überzählige).
+  - Around the Clock: 1–20, Bull; Varianten jedes Segment / nur Doppel / nur Triple (beim Bull dann Bull 50).
+  - Killer: zufällige Zahlen, eigenes Doppel → Killer, Doppel der Gegner nimmt Leben, eigenes Doppel als Killer kostet eigenes Leben.
+  - Shanghai: 7 oder 20 Runden, S+D+T in einer Aufnahme = Sofortsieg.
+  - Halve-It: 12, 13, 14, Doppel, 15, 16, 17, Triple, 18, 19, 20, Bull; ohne Treffer halbieren (abgerundet), Start 0.
+  - Bob's 27: Start 27, D1–D20, Bull; Treffer +Wert, Runde ohne Treffer −Wert; optional raus bei ≤ 0.
+  - 121: 9 Pfeile pro Versuch; geschafft → +1, sonst gleiche Zahl.
+- Siegquote der weiteren Modi ohne Solo-Spiele. Trefferbild nur aus Pfeil-Eingabe mit vollem Tastenfeld (X01, Cricket, Halve-It, Count Up).
 
 ## iOS
 Layout nach Skill Anhang A (fixe Kopfzeile, fixe Fusszeile bzw. Eingabefeld `#pad`, Höhen per JS gemessen, Sheets auf visualViewport). Status-Bar `default`.
 
-## Offene Punkte / Phasen
-- Phase 2: Cricket (Standard, No Score, Cut-Throat), Around the Clock, Killer, Shanghai, Halve-It, Cricket-MPR, Gastspieler.
-- Phase 3: Bob's 27, Checkout-Training, 121, Count Up, Heatmap/Trefferquote pro Feld (nur Pfeil-Eingabe), Direktvergleich, CSV-Export, Sprachansage (offline auf iOS ungeprüft).
+## Offene Punkte
+- Phasen 1–3 umgesetzt (v2). Sprachansage nutzt `speechSynthesis` (de-DE); offline auf iOS ungeprüft.
+- Mögliche Erweiterungen: Legs/Sets auch für Cricket, Teams, Bot-Gegner.
