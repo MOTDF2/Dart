@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover">
+<title>Dart</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Dart">
+<meta name="theme-color" content="#1B6E45">
+<style>
+:root{--bg:#F4F2EE;--surface:#FFFFFF;--surface2:#ECE9E3;--text:#1D1D1F;--muted:#6B6B70;--line:#DEDAD3;
+  --accent:#1B6E45;--accent-soft:#DCEFE4;--red:#C8102E;--red-soft:#F8DDE1;--warn:#9A5B00;--warn-soft:#FBEBCF;}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#121314;--surface:#1E1F21;--surface2:#2A2B2E;--text:#F2F2F3;--muted:#A0A0A6;--line:#333539;
+    --accent:#3FAE74;--accent-soft:#1D3A2A;--red:#FF5A6E;--red-soft:#3F1E24;--warn:#E0A84B;--warn-soft:#3A2E17;}
+}
+[hidden]{display:none !important;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;}
+body{margin:0;font-family:'Aptos','Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);
+  padding-top:var(--topbar-h,64px);padding-bottom:var(--tabbar-h,72px);font-size:16px;line-height:1.35;}
+body.locked{overflow:hidden;}
+input,select,textarea{font-size:16px;font-family:inherit;}
+button{font-family:inherit;font-size:16px;color:inherit;border:0;background:none;padding:0;cursor:pointer;}
+h1,h2,h3{margin:0;}
+header.topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:10px;
+  padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:var(--bg);border-bottom:1px solid var(--line);}
+header.topbar h1{font-size:20px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.iconbtn{min-width:40px;height:40px;border-radius:20px;background:var(--surface);border:1px solid var(--line);font-size:18px;padding:0 12px;}
+nav.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;background:var(--surface);
+  border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));}
+nav.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:12px;color:var(--muted);border-radius:10px;}
+nav.tabbar button .ico{font-size:21px;line-height:1;}
+nav.tabbar button.on{color:var(--accent);font-weight:600;}
+main{padding:14px 14px 24px;max-width:720px;margin:0 auto;}
+.view{transition:opacity .15s;}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;}
+.muted{color:var(--muted);}
+.small{font-size:13px;}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;background:var(--accent);color:#fff;font-weight:600;font-size:17px;text-align:center;}
+.btn.sec{background:var(--surface);color:var(--text);border:1px solid var(--line);}
+.btn.danger{background:var(--red-soft);color:var(--red);}
+.btn + .btn{margin-top:10px;}
+.row{display:flex;gap:10px;align-items:center;}
+.row > *{flex:1;}
+.sectitle{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:18px 2px 8px;}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px;}
+.li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);width:100%;text-align:left;}
+.li:last-child{border-bottom:0;}
+.li .grow{flex:1;min-width:0;}
+.li .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dot{width:30px;height:30px;border-radius:15px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{padding:9px 14px;border-radius:20px;background:var(--surface);border:1px solid var(--line);font-size:15px;}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:13px;color:var(--muted);margin:0 2px 6px;}
+.field input[type=text]{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);}
+.banner{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:12px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:center;}
+.banner button{background:var(--warn);color:#fff;border-radius:8px;padding:8px 12px;font-weight:600;font-size:14px;flex:none;}
+.empty{text-align:center;padding:28px 12px;color:var(--muted);}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;}
+.tile b{display:block;font-size:20px;}
+.tile span{font-size:12px;color:var(--muted);}
+table.tbl{width:100%;border-collapse:collapse;font-size:14px;}
+table.tbl th,table.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;}
+table.tbl th:first-child,table.tbl td:first-child{text-align:left;}
+table.tbl th{font-size:12px;color:var(--muted);font-weight:600;}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;}
+.toggle{width:52px;height:32px;border-radius:16px;background:var(--surface2);position:relative;flex:none;border:1px solid var(--line);}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s;}
+.toggle.on{background:var(--accent);border-color:var(--accent);}
+.toggle.on::after{left:23px;}
+/* Spiel */
+body.ingame nav.tabbar{display:none;}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.pcard{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 12px;scroll-margin-top:calc(var(--topbar-h,64px) + 8px);scroll-margin-bottom:calc(var(--tabbar-h,72px) + 8px);}
+.pcard.on{border-color:var(--accent);background:var(--accent-soft);}
+.pcard .nm{font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;}
+.pcard .nm i{width:10px;height:10px;border-radius:5px;flex:none;}
+.pcard .rem{font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;}
+.pcard .meta{font-size:12px;color:var(--muted);}
+.pcard .co{font-size:13px;font-weight:600;color:var(--accent);min-height:18px;}
+.pcard .notin{font-size:12px;color:var(--warn);font-weight:600;}
+#pad{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);
+  padding:8px 8px calc(8px + env(safe-area-inset-bottom));}
+.padhead{display:flex;gap:8px;align-items:center;margin-bottom:8px;}
+.seg{display:flex;background:var(--surface2);border-radius:10px;padding:3px;flex:none;}
+.seg button{padding:7px 10px;border-radius:8px;font-size:14px;color:var(--muted);}
+.seg button.on{background:var(--surface);color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.15);}
+.disp{flex:1;text-align:right;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;min-height:38px;padding-right:4px;}
+.slots{flex:1;display:flex;gap:6px;justify-content:flex-end;}
+.slot{min-width:50px;height:38px;border-radius:8px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;}
+.slot.f{border-style:solid;background:var(--surface2);}
+.undo{height:38px;padding:0 12px;border-radius:10px;background:var(--surface2);font-size:15px;flex:none;}
+.quick{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px;scrollbar-width:none;}
+.quick::-webkit-scrollbar{display:none;}
+.quick button{flex:none;padding:8px 12px;border-radius:16px;background:var(--surface2);font-weight:600;font-size:15px;}
+.keys{display:grid;gap:6px;}
+.keys.k3{grid-template-columns:repeat(3,1fr);}
+.keys.k5{grid-template-columns:repeat(5,1fr);}
+.keys button{height:52px;border-radius:10px;background:var(--surface2);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;}
+.keys.k5 button{height:46px;font-size:19px;}
+.keys button.ok{background:var(--accent);color:#fff;}
+.keys button.mod{font-size:15px;}
+.keys button.mod.on{background:var(--accent);color:#fff;}
+.keys button.mod.on.t{background:var(--red);}
+.keys button:active{filter:brightness(.88);}
+/* Sheets (Anhang A4) */
+.sheet{position:fixed;left:0;right:0;top:0;bottom:0;z-index:50;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;
+  -webkit-overflow-scrolling:touch;background:var(--bg);padding-bottom:calc(24px + env(safe-area-inset-bottom));}
+.sheet-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;background:var(--bg);
+  padding:calc(12px + env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid var(--line);}
+.sheet-head h2{flex:1;font-size:19px;}
+.sheet-body{padding:14px;max-width:720px;margin:0 auto;}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px;}
+.modal-box{background:var(--surface);border-radius:16px;padding:18px;width:100%;max-width:380px;max-height:100%;overflow:auto;}
+.modal-box h3{font-size:19px;margin-bottom:6px;}
+.modal-box p{margin:0 0 14px;color:var(--muted);}
+.modal-btns{display:grid;gap:8px;}
+.modal-btns.grid4{grid-template-columns:repeat(4,1fr);}
+.modal-btns.grid3{grid-template-columns:repeat(3,1fr);}
+.modal-btns button{padding:14px 8px;border-radius:12px;background:var(--surface2);font-weight:600;font-size:17px;}
+.modal-btns button.pri{background:var(--accent);color:#fff;}
+.modal-btns button.dan{background:var(--red-soft);color:var(--red);}
+#toast{position:fixed;left:50%;top:calc(var(--topbar-h,64px) + 10px);transform:translateX(-50%);z-index:70;background:var(--text);color:var(--bg);
+  padding:10px 18px;border-radius:20px;font-weight:700;font-size:17px;pointer-events:none;opacity:0;transition:opacity .2s;}
+#toast.show{opacity:1;}
+.selp{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);}
+.selp:last-child{border-bottom:0;}
+.selp .num{width:26px;height:26px;border-radius:13px;background:var(--accent);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none;}
+.selp .num.off{background:var(--surface2);color:var(--muted);}
+.selp .grow{flex:1;}
+.selp .mv{width:36px;height:36px;border-radius:18px;background:var(--surface2);flex:none;}
+.colors{display:flex;gap:10px;flex-wrap:wrap;}
+.colors button{width:40px;height:40px;border-radius:20px;border:3px solid transparent;}
+.colors button.on{border-color:var(--text);}
+.chart{width:100%;height:auto;display:block;}
+.legrow td{font-variant-numeric:tabular-nums;}
+.bust{color:var(--red);font-weight:600;}
+.fin{color:var(--accent);font-weight:700;}
+.hidden-file{position:absolute;top:0;left:0;opacity:0;width:1px;height:1px;}
+</style>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <button class="iconbtn" id="btnTopLeft" data-act="gameExit" hidden>✕</button>
+  <h1 id="topTitle">Dart</h1>
+  <button class="iconbtn" id="btnTopRight" data-act="gameMenu" hidden>⋯</button>
+</header>
+
+<main>
+  <section class="view" id="view-play"></section>
+  <section class="view" id="view-players" hidden></section>
+  <section class="view" id="view-stats" hidden></section>
+  <section class="view" id="view-settings" hidden></section>
+  <section class="view" id="view-game" hidden></section>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <button data-act="tab" data-tab="play" class="on"><span class="ico">🎯</span>Spielen</button>
+  <button data-act="tab" data-tab="players"><span class="ico">👥</span>Spieler</button>
+  <button data-act="tab" data-tab="stats"><span class="ico">📊</span>Statistik</button>
+  <button data-act="tab" data-tab="settings"><span class="ico">⚙️</span>Einstellungen</button>
+</nav>
+
+<div id="pad" hidden></div>
+
+<!-- Spieler anlegen / bearbeiten -->
+<div class="sheet" id="playerSheet" hidden>
+  <div class="sheet-head"><button class="iconbtn" data-act="closeSheet" data-sheet="playerSheet">✕</button><h2 id="playerSheetTitle">Spieler</h2></div>
+  <div class="sheet-body">
+    <div class="field"><label for="playerName">Name</label><input type="text" id="playerName" maxlength="24" autocomplete="off"></div>
+    <div class="field"><label>Farbe</label><div class="colors" id="playerColors"></div></div>
+    <button class="btn" data-act="savePlayer">Speichern</button>
+    <button class="btn sec" id="btnArchive" data-act="toggleArchive" hidden>Archivieren</button>
+    <p class="muted small" id="archiveHint" hidden>Archivierte Spieler erscheinen nicht mehr bei «Neues Spiel». Ihre Statistik bleibt erhalten.</p>
+  </div>
+</div>
+
+<!-- Neues Spiel -->
+<div class="sheet" id="newGameSheet" hidden>
+  <div class="sheet-head"><button class="iconbtn" data-act="closeSheet" data-sheet="newGameSheet">✕</button><h2>Neues Spiel · X01</h2></div>
+  <div class="sheet-body" id="newGameBody"></div>
+</div>
+
+<!-- Spieler-Statistik -->
+<div class="sheet" id="playerStatsSheet" hidden>
+  <div class="sheet-head"><button class="iconbtn" data-act="closeSheet" data-sheet="playerStatsSheet">✕</button><h2 id="psTitle">Spieler</h2><button class="iconbtn" data-act="editPlayerFromStats">✎</button></div>
+  <div class="sheet-body" id="psBody"></div>
+</div>
+
+<!-- Spieldetails -->
+<div class="sheet" id="gameDetailSheet" hidden>
+  <div class="sheet-head"><button class="iconbtn" data-act="closeSheet" data-sheet="gameDetailSheet">✕</button><h2 id="gdTitle">Partie</h2></div>
+  <div class="sheet-body" id="gdBody"></div>
+</div>
+
+<div class="modal" id="modal" hidden><div class="modal-box"><h3 id="modalTitle"></h3><p id="modalText"></p><div class="modal-btns" id="modalBtns"></div></div></div>
+<div id="toast"></div>
+<input type="file" id="importFile" class="hidden-file" accept="application/json,.json">
+
+<script>
+'use strict';
+/* ===== Speicher (IndexedDB) – Name und Keys nie ändern ===== */
+const IDB_NAME = 'dart-zuhause-db', IDB_STORE = 'kv';
+const idbPromise = new Promise((resolve, reject) => {
+  const req = indexedDB.open(IDB_NAME, 1);
+  req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
+  req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error);
+});
+const Storage = {
+  async get(key){ try{ const db = await idbPromise; return await new Promise((res, rej) => {
+    const r = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(key);
+    r.onsuccess = () => res(r.result !== undefined ? r.result : null); r.onerror = () => rej(r.error); });
+  }catch(e){ console.error('Storage get', e); return null; } },
+  async set(key, value){ try{ const db = await idbPromise; return await new Promise((res, rej) => {
+    const r = db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).put(value, key);
+    r.onsuccess = () => res(true); r.onerror = () => rej(r.error); });
+  }catch(e){ console.error('Storage set', e); return false; } }
+};
+const APP_ID = 'dart-zuhause', BACKUP_VERSION = 1;
+const K_PLAYERS = 'players', K_GAMES = 'games', K_SETTINGS = 'settings';
+const COLORS = ['#1B6E45','#C8102E','#2F6FDB','#B5652D','#7A3FB0','#0E8C8C','#D4A017','#555B66'];
+const IMPOSSIBLE = new Set([163,166,169,172,173,175,176,178,179]);
+
+function defaultSettings(){
+  return { inputMode:'total', askDouble:true, backupDays:180, lastBackup:null, firstUse:Date.now(),
+    lastCfg:{ start:501, inRule:'single', outRule:'double', legsBo:1, setsBo:1 } };
+}
+let players = [], games = [], settings = defaultSettings();
+let currentTab = 'play', activeGameId = null, statsPeriod = 0;
+let totalBuf = '', dartMod = 1;
+let editPlayerId = null, editColor = COLORS[0], statsPlayerId = null;
+let ng = null; // Konfiguration "Neues Spiel"
+
+/* ===== Hilfsfunktionen ===== */
+const $ = id => document.getElementById(id);
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function num(n, d){ return (n == null || isNaN(n)) ? '–' : Number(n).toLocaleString('de-CH', { minimumFractionDigits:d||0, maximumFractionDigits:d||0 }); }
+function pct(a, b){ return b ? num(a / b * 100, 1) + ' %' : '–'; }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function dateStr(ts){ return new Date(ts).toLocaleDateString('de-CH', { day:'2-digit', month:'2-digit', year:'numeric' }); }
+function dateTimeStr(ts){ return new Date(ts).toLocaleString('de-CH', { day:'2-digit', month:'2-digit', year:'2-digit', hour:'2-digit', minute:'2-digit' }); }
+function playerById(id){ return players.find(p => p.id === id) || { id, name:'(gelöscht)', color:'#888' }; }
+function initials(name){ return (name || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase(); }
+function dartLabel(d){ const s = d[0], m = d[1]; if (s === 0) return '–'; if (s === 25) return m === 2 ? 'Bull' : '25'; return (m === 3 ? 'T' : m === 2 ? 'D' : '') + s; }
+function boLabel(n){ return n === 1 ? '1 Leg' : 'Best of ' + n; }
+function toWin(bo){ return Math.floor(bo / 2) + 1; }
+function outLabel(o){ return o === 'double' ? 'Double-Out' : o === 'master' ? 'Master-Out' : 'Single-Out'; }
+function cfgLabel(c){ return c.start + ' · ' + (c.inRule === 'double' ? 'Double-In · ' : '') + outLabel(c.outRule) +
+  (c.setsBo > 1 ? ' · Sets ' + boLabel(c.setsBo).replace('Best of ', 'BO') : '') + (c.legsBo > 1 ? ' · Legs ' + boLabel(c.legsBo).replace('Best of ', 'BO') : ''); }
+let toastTimer = null;
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1400); }
+
+/* Dialog: Knöpfe mit value (Promise) oder action (synchron im Tipp, z. B. Teilen) */
+let modalResolve = null;
+function ask(title, text, buttons, layout){
+  return new Promise(resolve => {
+    if (modalResolve) modalResolve(null);
+    modalResolve = resolve;
+    $('modalTitle').textContent = title; $('modalText').textContent = text || ''; $('modalText').hidden = !text;
+    const box = $('modalBtns'); box.className = 'modal-btns' + (layout ? ' ' + layout : ''); box.innerHTML = '';
+    buttons.forEach(b => {
+      const el = document.createElement('button'); el.textContent = b.label; if (b.cls) el.className = b.cls;
+      el.addEventListener('click', () => { if (b.action) b.action(); closeModal(b.value === undefined ? null : b.value); });
+      box.appendChild(el);
+    });
+    $('modal').hidden = false;
+  });
+}
+function closeModal(v){ $('modal').hidden = true; const r = modalResolve; modalResolve = null; if (r) r(v); }
+$('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(null); });
+
+/* ===== Speichern ===== */
+let backupFile = null;
+function prepareBackupFile(){
+  const data = { app:APP_ID, version:BACKUP_VERSION, exported:new Date().toISOString(), players, games, settings };
+  const d = new Date(), name = 'dart-backup-' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '.json';
+  try { backupFile = new File([JSON.stringify(data)], name, { type:'application/json' }); } catch(e){ backupFile = null; }
+}
+async function savePlayers(){ await Storage.set(K_PLAYERS, players); prepareBackupFile(); }
+async function saveGames(){ await Storage.set(K_GAMES, games); prepareBackupFile(); }
+async function saveSettings(){ await Storage.set(K_SETTINGS, settings); prepareBackupFile(); }
+
+/* ===== Checkout-Rechner (algorithmisch, keine feste Tabelle) ===== */
+const DARTS = [];
+for (let n = 1; n <= 20; n++){ DARTS.push({ v:n, m:1, s:n }); DARTS.push({ v:2*n, m:2, s:n }); DARTS.push({ v:3*n, m:3, s:n }); }
+DARTS.push({ v:25, m:1, s:25 }); DARTS.push({ v:50, m:2, s:25 });
+const FIN_PREF = { 20:0, 16:0.6, 8:1.2, 10:1.5, 18:1.8, 12:2.1, 4:2.4, 6:3, 14:3, 2:3.6, 1:6, 25:6 };
+function setupPen(d){ if (d.m === 3) return (20 - d.s) * 0.5; if (d.s === 25) return d.m === 2 ? 7 : 6; if (d.m === 1) return 2 + (20 - d.s) * 0.1; return 6 + (20 - d.s) * 0.1; }
+function finPen(d){ if (d.m === 2) return FIN_PREF[d.s] != null ? FIN_PREF[d.s] : 3.3; if (d.m === 3) return 3 + (20 - d.s) * 0.1; return 5 + (20 - d.s) * 0.1; }
+function canFinish(m, out){ return out === 'single' || m === 2 || (out === 'master' && m === 3); }
+const finBestCache = {};
+function finBest(out){
+  if (finBestCache[out]) return finBestCache[out];
+  const map = {};
+  DARTS.filter(d => canFinish(d.m, out)).forEach(d => { const c = finPen(d); if (!map[d.v] || c < map[d.v].c) map[d.v] = { d, c }; });
+  return (finBestCache[out] = map);
+}
+const coMemo = new Map();
+function checkout(r, left, out){
+  if (r < 1 || r > 180 || left < 1) return null;
+  const key = r + '|' + left + '|' + out;
+  if (coMemo.has(key)) return coMemo.get(key);
+  const fb = finBest(out); let best = null;
+  if (fb[r]) best = [fb[r].d];
+  if (!best && left >= 2){
+    let bc = Infinity;
+    for (const a of DARTS){ const f = fb[r - a.v]; if (f){ const c = setupPen(a) + f.c; if (c < bc){ bc = c; best = [a, f.d]; } } }
+  }
+  if (!best && left >= 3){
+    let bc = Infinity;
+    for (const a of DARTS) for (const b of DARTS){ const f = fb[r - a.v - b.v]; if (f){ const c = setupPen(a) + setupPen(b) + f.c; if (c < bc){ bc = c; best = [a, b, f.d]; } } }
+  }
+  if (best && best.length === 3 && best[1].v > best[0].v) best = [best[1], best[0], best[2]];
+  const res = best ? best.map(d => dartLabel([d.s, d.m])) : null;
+  coMemo.set(key, res); return res;
+}
+function minDarts(r, out){ const c = checkout(r, 3, out); return c ? c.length : 0; }
+
+/* ===== Spiellogik X01: Zustand wird immer aus den Aufnahmen neu berechnet ===== */
+function isDoubleChance(r, out){ return out !== 'single' && ((r >= 2 && r <= 40 && r % 2 === 0) || r === 50); }
+function evalTurn(t, rem, isIn, cfg){
+  const out = cfg.outRule;
+  if (t.d){
+    let acc = 0, dd = 0, inNow = isIn;
+    for (let i = 0; i < t.d.length; i++){
+      const s = t.d[i][0], m = t.d[i][1], v = s * m;
+      if (!inNow){ if (v > 0 && (cfg.inRule !== 'double' || m === 2)) inNow = true; else continue; }
+      const r = rem - acc; if (isDoubleChance(r, out)) dd++;
+      const nr = r - v;
+      if (nr < 0 || (nr === 1 && out !== 'single') || (nr === 0 && !canFinish(m, out))) return { scored:0, bust:true, fin:false, darts:i + 1, dd, inNow };
+      acc += v;
+      if (nr === 0) return { scored:acc, bust:false, fin:true, darts:i + 1, dd, inNow };
+    }
+    return { scored:acc, bust:false, fin:false, darts:t.d.length, dd, inNow };
+  }
+  const v = t.t, dd = (t.dd == null ? null : t.dd), inNow = isIn || v > 0;
+  if (v > rem || (rem - v === 1 && out !== 'single')) return { scored:0, bust:true, fin:false, darts:3, dd, inNow:isIn };
+  if (v === rem) return { scored:v, bust:false, fin:true, darts:t.fd || 3, dd, inNow };
+  return { scored:v, bust:false, fin:false, darts:3, dd, inNow };
+}
+function replay(g){
+  const cfg = g.cfg, ids = g.players, n = ids.length;
+  const legsToWin = toWin(cfg.legsBo), setsToWin = toWin(cfg.setsBo);
+  const st = { rem:{}, isIn:{}, legWins:{}, setWins:{}, legDarts:{}, legTurns:{}, lastTurn:{}, legNo:1, setNo:1, legIdx:0, cur:0, done:false, winner:null, turns:[] };
+  ids.forEach(id => { st.legWins[id] = 0; st.setWins[id] = 0; });
+  function startLeg(){ ids.forEach(id => { st.rem[id] = cfg.start; st.isIn[id] = cfg.inRule !== 'double'; st.legDarts[id] = 0; st.legTurns[id] = 0; }); st.cur = st.legIdx % n; }
+  startLeg();
+  for (const t of g.turns){
+    if (st.done) break;
+    const pid = ids[st.cur];
+    const r = evalTurn(t, st.rem[pid], st.isIn[pid], cfg);
+    const rec = { p:pid, leg:st.legIdx, set:st.setNo, legNo:st.legNo, start:st.rem[pid], scored:r.scored, bust:r.bust, fin:r.fin, darts:r.darts, dd:r.dd, first9:st.legTurns[pid] < 3, raw:t };
+    st.turns.push(rec); st.lastTurn[pid] = rec; st.legTurns[pid]++; st.legDarts[pid] += r.darts; st.isIn[pid] = r.inNow;
+    if (r.fin){
+      rec.legDarts = st.legDarts[pid]; st.legWins[pid]++;
+      if (st.legWins[pid] >= legsToWin){
+        st.setWins[pid]++;
+        if (st.setWins[pid] >= setsToWin){ st.done = true; st.winner = pid; st.rem[pid] = 0; break; }
+        ids.forEach(id => st.legWins[id] = 0); st.setNo++; st.legNo = 1;
+      } else st.legNo++;
+      st.legIdx++; st.lastTurn = {}; startLeg();
+    } else { st.rem[pid] -= r.scored; st.cur = (st.cur + 1) % n; }
+  }
+  return st;
+}
+
+/* ===== Statistik ===== */
+function emptyAgg(){ return { pts:0, darts:0, f9p:0, f9d:0, dd:0, ddFin:0, fin:0, hiCo:0, c180:0, c140:0, c100:0, c60:0, bestLeg:null, legsWon:0, legDartsSum:0, games:0, wins:0, trend:[] }; }
+function collectStats(sinceTs){
+  const agg = {}; const A = id => agg[id] || (agg[id] = emptyAgg());
+  games.slice().sort((a, b) => a.created - b.created).forEach(g => {
+    if (g.created < sinceTs) return;
+    const st = replay(g), per = {};
+    st.turns.forEach(rec => {
+      const a = A(rec.p); a.pts += rec.scored; a.darts += rec.darts;
+      const pg = per[rec.p] || (per[rec.p] = { pts:0, darts:0 }); pg.pts += rec.scored; pg.darts += rec.darts;
+      if (rec.first9){ a.f9p += rec.scored; a.f9d += rec.darts; }
+      if (!rec.bust){ const s = rec.scored; if (s === 180) a.c180++; else if (s >= 140) a.c140++; else if (s >= 100) a.c100++; else if (s >= 60) a.c60++; }
+      if (rec.dd != null){ a.dd += rec.dd; if (rec.fin) a.ddFin++; }
+      if (rec.fin){ a.fin++; a.legsWon++; a.legDartsSum += rec.legDarts; a.hiCo = Math.max(a.hiCo, rec.start);
+        if (a.bestLeg == null || rec.legDarts < a.bestLeg) a.bestLeg = rec.legDarts; }
+    });
+    if (g.status === 'done'){
+      g.players.forEach(id => { const a = A(id); a.games++; if (g.winner === id) a.wins++; });
+    }
+    Object.keys(per).forEach(id => { if (per[id].darts) A(id).trend.push({ ts:g.created, avg:per[id].pts / per[id].darts * 3 }); });
+  });
+  return agg;
+}
+function avgOf(a){ return a && a.darts ? a.pts / a.darts * 3 : null; }
+function sinceFor(days){ return days ? Date.now() - days * 86400000 : 0; }
+
+/* ===== Navigation ===== */
+function showTab(tab){
+  currentTab = tab; activeGameId = null;
+  document.body.classList.remove('ingame');
+  ['play','players','stats','settings','game'].forEach(v => $('view-' + v).hidden = v !== tab);
+  document.querySelectorAll('nav.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  $('pad').hidden = true; $('tabbar').hidden = false; $('btnTopLeft').hidden = true; $('btnTopRight').hidden = true;
+  $('topTitle').textContent = { play:'Dart', players:'Spieler', stats:'Statistik', settings:'Einstellungen' }[tab];
+  ({ play:renderPlay, players:renderPlayers, stats:renderStats, settings:renderSettings })[tab]();
+  window.scrollTo(0, 0); measureBars();
+}
+
+/* ===== Ansicht: Spielen ===== */
+function backupDue(){
+  const days = Number(settings.backupDays) || 180;
+  if (!games.length && !players.length) return null;
+  const ref = settings.lastBackup || settings.firstUse || Date.now();
+  const age = Math.floor((Date.now() - ref) / 86400000);
+  return age >= days ? age : null;
+}
+function renderPlay(){
+  const running = games.filter(g => g.status === 'running').sort((a, b) => b.updated - a.updated);
+  const recent = games.filter(g => g.status === 'done').sort((a, b) => b.ended - a.ended).slice(0, 5);
+  const due = backupDue();
+  let h = '';
+  if (due != null) h += '<div class="banner"><div class="grow" style="flex:1">' + (settings.lastBackup ? 'Letzte Sicherung vor ' + due + ' Tagen.' : 'Noch keine Sicherung gemacht.') + '</div><button data-act="backup">Jetzt sichern</button></div>';
+  h += '<button class="btn" data-act="newGame">＋ Neues Spiel X01</button>';
+  if (running.length){
+    h += '<div class="sectitle">Laufende Spiele</div><div class="list">';
+    running.forEach(g => {
+      const st = replay(g);
+      h += '<button class="li" data-act="openGame" data-id="' + g.id + '"><div class="grow"><div class="t">' + g.players.map(id => esc(playerById(id).name)).join(' · ') + '</div>' +
+        '<div class="muted small">' + esc(cfgLabel(g.cfg)) + ' · ' + g.players.map(id => st.rem[id]).join(' : ') + '</div></div><span class="muted">›</span></button>';
+    });
+    h += '</div>';
+  }
+  if (recent.length){
+    h += '<div class="sectitle">Letzte Partien</div><div class="list">';
+    recent.forEach(g => h += gameRow(g));
+    h += '</div>';
+  }
+  if (!players.length) h += '<div class="empty">Lege zuerst unter «Spieler» die Mitspieler an.</div>';
+  $('view-play').innerHTML = h;
+}
+function gameRow(g){
+  const w = g.winner ? playerById(g.winner) : null;
+  return '<button class="li" data-act="gameDetail" data-id="' + g.id + '"><div class="dot" style="background:' + (w ? esc(w.color) : '#888') + '">' + (w ? esc(initials(w.name)) : '–') + '</div><div class="grow"><div class="t">' +
+    g.players.map(id => esc(playerById(id).name)).join(' · ') + '</div><div class="muted small">' + dateTimeStr(g.created) + ' · ' + esc(cfgLabel(g.cfg)) + (g.status === 'aborted' ? ' · abgebrochen' : '') + '</div></div><span class="muted">›</span></button>';
+}
+
+/* ===== Ansicht: Spieler ===== */
+function renderPlayers(){
+  const agg = collectStats(0);
+  const act = players.filter(p => !p.archived), arc = players.filter(p => p.archived);
+  let h = '<button class="btn" data-act="addPlayer">＋ Spieler hinzufügen</button>';
+  const row = p => { const a = agg[p.id]; return '<button class="li" data-act="playerStats" data-id="' + p.id + '"><div class="dot" style="background:' + esc(p.color) + '">' + esc(initials(p.name)) + '</div><div class="grow"><div class="t">' + esc(p.name) + '</div><div class="muted small">' +
+    (a ? 'Average ' + num(avgOf(a), 1) + ' · ' + a.games + ' Spiele · ' + a.wins + ' Siege' : 'Noch keine Spiele') + '</div></div><span class="muted">›</span></button>'; };
+  if (act.length){ h += '<div class="sectitle">Aktiv</div><div class="list">' + act.map(row).join('') + '</div>'; }
+  else h += '<div class="empty">Noch keine Spieler.</div>';
+  if (arc.length) h += '<div class="sectitle">Archiviert</div><div class="list">' + arc.map(row).join('') + '</div>';
+  $('view-players').innerHTML = h;
+}
+function openPlayerSheet(id){
+  editPlayerId = id || null;
+  const p = id ? playerById(id) : null;
+  $('playerSheetTitle').textContent = p ? 'Spieler bearbeiten' : 'Neuer Spieler';
+  $('playerName').value = p ? p.name : '';
+  editColor = p ? p.color : COLORS[players.length % COLORS.length];
+  renderColors();
+  $('btnArchive').hidden = !p; $('archiveHint').hidden = !p;
+  if (p) $('btnArchive').textContent = p.archived ? 'Wieder aktivieren' : 'Archivieren';
+  openSheet('playerSheet');
+  $('playerName').focus();
+}
+function renderColors(){ $('playerColors').innerHTML = COLORS.map(c => '<button data-act="pickColor" data-color="' + c + '" class="' + (c === editColor ? 'on' : '') + '" style="background:' + c + '"></button>').join(''); }
+
+/* ===== Spieler-Statistik ===== */
+function statTiles(a){
+  const t = (v, l) => '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>';
+  return '<div class="tiles">' +
+    t(num(avgOf(a), 1), '3-Dart-Average') + t(a && a.f9d ? num(a.f9p / a.f9d * 3, 1) : '–', 'First-9-Average') + t(a ? pct(a.ddFin, a.dd) : '–', 'Checkout-Quote') +
+    t(a && a.hiCo ? a.hiCo : '–', 'Höchstes Finish') + t(a && a.bestLeg ? a.bestLeg : '–', 'Bestes Leg (Pfeile)') + t(a && a.legsWon ? num(a.legDartsSum / a.legsWon, 1) : '–', 'Pfeile pro Leg') +
+    t(a ? a.c180 : 0, '180') + t(a ? a.c140 : 0, '140+') + t(a ? a.c100 : 0, '100+') +
+    t(a ? a.c60 : 0, '60+') + t(a ? a.games : 0, 'Spiele') + t(a ? pct(a.wins, a.games) : '–', 'Siegquote') + '</div>';
+}
+function trendChart(tr){
+  if (!tr || tr.length < 2) return '<div class="muted small">Verlauf erscheint ab 2 Spielen.</div>';
+  const d = tr.slice(-20), W = 340, H = 140, P = 28;
+  const vals = d.map(x => x.avg), mn = Math.floor(Math.min(...vals) / 5) * 5, mx = Math.ceil(Math.max(...vals) / 5) * 5 || 5, span = Math.max(mx - mn, 5);
+  const x = i => P + i * (W - P - 8) / (d.length - 1), y = v => H - 18 - (v - mn) / span * (H - 30);
+  const pts = d.map((p, i) => x(i).toFixed(1) + ',' + y(p.avg).toFixed(1)).join(' ');
+  return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Average-Verlauf">' +
+    '<line x1="' + P + '" y1="' + y(mn) + '" x2="' + W + '" y2="' + y(mn) + '" stroke="var(--line)"/>' +
+    '<line x1="' + P + '" y1="' + y(mn + span) + '" x2="' + W + '" y2="' + y(mn + span) + '" stroke="var(--line)"/>' +
+    '<text x="2" y="' + (y(mn + span) + 4) + '" font-size="11" fill="var(--muted)">' + (mn + span) + '</text>' +
+    '<text x="2" y="' + (y(mn) + 4) + '" font-size="11" fill="var(--muted)">' + mn + '</text>' +
+    '<polyline points="' + pts + '" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>' +
+    d.map((p, i) => '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p.avg).toFixed(1) + '" r="3" fill="var(--accent)"/>').join('') +
+    '<text x="' + P + '" y="' + (H - 2) + '" font-size="11" fill="var(--muted)">' + dateStr(d[0].ts) + '</text>' +
+    '<text x="' + W + '" y="' + (H - 2) + '" font-size="11" fill="var(--muted)" text-anchor="end">' + dateStr(d[d.length - 1].ts) + '</text></svg>';
+}
+function periodChips(){ return '<div class="chips" style="margin-bottom:12px">' + [[7,'7 Tage'],[30,'30 Tage'],[365,'1 Jahr'],[0,'Alles']].map(p => '<button class="chip' + (statsPeriod === p[0] ? ' on' : '') + '" data-act="period" data-days="' + p[0] + '">' + p[1] + '</button>').join('') + '</div>'; }
+function renderPlayerStats(){
+  const p = playerById(statsPlayerId), a = collectStats(sinceFor(statsPeriod))[p.id];
+  $('psTitle').textContent = p.name;
+  const myGames = games.filter(g => g.players.includes(p.id) && g.status !== 'running').sort((x, y) => y.created - x.created).slice(0, 10);
+  $('psBody').innerHTML = periodChips() + statTiles(a) + '<div class="sectitle">Average-Verlauf (letzte 20 Spiele)</div><div class="card">' + trendChart(a && a.trend) + '</div>' +
+    (myGames.length ? '<div class="sectitle">Letzte Partien</div><div class="list">' + myGames.map(gameRow).join('') + '</div>' : '') +
+    '<p class="muted small">Checkout-Quote = Finishes ÷ Pfeile aufs Doppel. Bei Eingabe als Gesamtpunkte zählen nur Aufnahmen, bei denen die Pfeile aufs Doppel erfasst wurden.</p>';
+}
+
+/* ===== Ansicht: Statistik ===== */
+function renderStats(){
+  const agg = collectStats(sinceFor(statsPeriod));
+  const rows = players.filter(p => agg[p.id] && agg[p.id].darts).map(p => ({ p, a:agg[p.id] })).sort((x, y) => avgOf(y.a) - avgOf(x.a));
+  let h = periodChips();
+  if (!rows.length){ $('view-stats').innerHTML = h + '<div class="empty">Noch keine Daten in diesem Zeitraum.</div>'; return; }
+  h += '<div class="sectitle">Rangliste</div><div class="card" style="padding:6px 10px;overflow-x:auto"><table class="tbl"><tr><th>Spieler</th><th>Avg</th><th>Spiele</th><th>Siege</th><th>CO %</th><th>180</th></tr>' +
+    rows.map(r => '<tr data-act="playerStats" data-id="' + r.p.id + '"><td>' + esc(r.p.name) + '</td><td><b>' + num(avgOf(r.a), 1) + '</b></td><td>' + r.a.games + '</td><td>' + pct(r.a.wins, r.a.games) + '</td><td>' + pct(r.a.ddFin, r.a.dd) + '</td><td>' + r.a.c180 + '</td></tr>').join('') + '</table></div>';
+  const rec = (label, fn, fmt) => { let best = null; rows.forEach(r => { const v = fn(r.a); if (v != null && v !== 0 && (best == null || fmt.better(v, best.v))) best = { v, p:r.p }; });
+    return '<div class="li"><div class="grow"><div class="t">' + label + '</div><div class="muted small">' + (best ? esc(best.p.name) : '–') + '</div></div><b>' + (best ? fmt.show(best.v) : '–') + '</b></div>'; };
+  const hi = { better:(a, b) => a > b, show:v => num(v) }, lo = { better:(a, b) => a < b, show:v => num(v) + ' Pfeile' };
+  h += '<div class="sectitle">Rekorde</div><div class="list">' + rec('Höchstes Finish', a => a.hiCo, hi) + rec('Bestes Leg', a => a.bestLeg, lo) +
+    rec('Meiste 180', a => a.c180, hi) + rec('Bester Average', a => avgOf(a), { better:(a, b) => a > b, show:v => num(v, 1) }) + '</div>';
+  const list = games.filter(g => g.status !== 'running' && g.created >= sinceFor(statsPeriod)).sort((a, b) => b.created - a.created).slice(0, 50);
+  if (list.length) h += '<div class="sectitle">Partien</div><div class="list">' + list.map(gameRow).join('') + '</div>';
+  $('view-stats').innerHTML = h;
+}
+function openGameDetail(id){
+  const g = games.find(x => x.id === id); if (!g) return;
+  const st = replay(g);
+  $('gdTitle').textContent = dateTimeStr(g.created);
+  let h = '<div class="card"><div><b>' + esc(cfgLabel(g.cfg)) + '</b></div><div class="muted small">' +
+    (g.winner ? 'Sieger: ' + esc(playerById(g.winner).name) : g.status === 'aborted' ? 'Abgebrochen' : 'Läuft') + '</div></div>';
+  const legs = {};
+  st.turns.forEach(r => (legs[r.leg] = legs[r.leg] || []).push(r));
+  Object.keys(legs).forEach(k => {
+    const L = legs[k], f = L[0];
+    h += '<div class="sectitle">' + (g.cfg.setsBo > 1 ? 'Set ' + f.set + ' · ' : '') + 'Leg ' + f.legNo + '</div><div class="card" style="padding:6px 10px;overflow-x:auto"><table class="tbl"><tr><th>Spieler</th><th>Rest</th><th>Wurf</th><th>Pfeile</th><th>Punkte</th></tr>' +
+      L.map(r => '<tr class="legrow"><td>' + esc(playerById(r.p).name) + '</td><td>' + r.start + '</td><td>' + (r.raw.d ? r.raw.d.map(dartLabel).join(' ') : '') + '</td><td>' + r.darts + '</td><td class="' + (r.bust ? 'bust' : r.fin ? 'fin' : '') + '">' + (r.bust ? 'Bust' : r.scored + (r.fin ? ' ✓' : '')) + '</td></tr>').join('') + '</table></div>';
+  });
+  h += '<button class="btn danger" data-act="deleteGame" data-id="' + g.id + '" style="margin-top:16px">Partie löschen</button>';
+  $('gdBody').innerHTML = h;
+  openSheet('gameDetailSheet');
+}
+
+/* ===== Ansicht: Einstellungen ===== */
+function renderSettings(){
+  const tg = (act, on, label, sub) => '<div class="switch"><div><div>' + label + '</div>' + (sub ? '<div class="muted small">' + sub + '</div>' : '') + '</div><button class="toggle' + (on ? ' on' : '') + '" data-act="' + act + '" aria-label="' + esc(label) + '"></button></div>';
+  $('view-settings').innerHTML =
+    '<div class="sectitle">Datensicherung</div><div class="card">' +
+    '<div class="muted small" style="margin-bottom:10px">Letzte Sicherung: <b>' + (settings.lastBackup ? dateTimeStr(settings.lastBackup) : 'noch nie') + '</b></div>' +
+    '<button class="btn" data-act="backup">Backup teilen / speichern</button><button class="btn sec" data-act="import">Backup wiederherstellen</button>' +
+    '<div class="field" style="margin-top:14px"><label for="backupDays">Erinnerung an die Sicherung alle … Tage</label><div class="row"><input type="text" id="backupDays" inputmode="numeric" value="' + esc(settings.backupDays) + '"><button class="btn sec" style="flex:none;width:auto;padding:12px 16px" data-act="saveBackupDays">Übernehmen</button></div></div>' +
+    '<p class="muted small" style="margin:0">Daten liegen nur auf diesem Gerät. Homescreen-Icon löschen löscht auch die Daten: vorher sichern.</p></div>' +
+    '<div class="sectitle">Spiel</div><div class="list">' +
+    '<div class="switch"><div>Standard-Eingabe</div><div class="seg"><button data-act="setInput" data-mode="total" class="' + (settings.inputMode === 'total' ? 'on' : '') + '">Gesamt</button><button data-act="setInput" data-mode="dart" class="' + (settings.inputMode === 'dart' ? 'on' : '') + '">Pro Pfeil</button></div></div>' +
+    tg('toggleAskDouble', settings.askDouble, 'Pfeile aufs Doppel nachfragen', 'Nur bei Gesamtpunkten: beim Finish und bei Rest bis 50. Nötig für die Checkout-Quote.') + '</div>' +
+    '<div class="sectitle">App</div><div class="card small"><div id="verLabel" class="muted">Version …</div></div>';
+  showVersion();
+}
+function showVersion(){
+  const el = $('verLabel'); if (!el) return;
+  if (!('caches' in window)){ el.textContent = 'Version unbekannt'; return; }
+  caches.keys().then(keys => { const k = keys.find(x => x.indexOf('dart-zuhause-v') === 0); const e = $('verLabel'); if (e) e.textContent = k ? 'Version ' + k.replace('dart-zuhause-v', '') : 'Version: noch nicht offline gespeichert'; }).catch(() => {});
+}
+
+/* ===== Backup / Import ===== */
+function markBackup(){ settings.lastBackup = Date.now(); saveSettings(); if (currentTab === 'settings') renderSettings(); if (currentTab === 'play') renderPlay(); toast('Gesichert'); }
+function downloadFile(f){ const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+function doBackup(){
+  if (!backupFile) prepareBackupFile();
+  const f = backupFile; if (!f){ toast('Backup nicht möglich'); return; }
+  if (navigator.canShare && navigator.canShare({ files:[f] })){
+    navigator.share({ files:[f] }).then(markBackup).catch(e => {
+      if (e && e.name === 'NotAllowedError') ask('Datei bereit', 'Zum Teilen nochmals tippen.', [{ label:'Teilen', cls:'pri', action:doBackup }, { label:'Abbrechen' }]);
+    });
+  } else { downloadFile(f); markBackup(); }
+}
+$('importFile').addEventListener('change', e => {
+  const file = e.target.files && e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    let data; try { data = JSON.parse(reader.result); } catch(err){ ask('Import fehlgeschlagen', 'Die Datei ist kein gültiges JSON.', [{ label:'OK', cls:'pri' }]); return; }
+    if (!data || data.app !== APP_ID || !Array.isArray(data.players) || !Array.isArray(data.games)){ ask('Import fehlgeschlagen', 'Das ist kein Backup dieser Dart-App.', [{ label:'OK', cls:'pri' }]); return; }
+    if ((data.version || 0) > BACKUP_VERSION){ ask('Import fehlgeschlagen', 'Das Backup stammt aus einer neueren App-Version. Bitte App aktualisieren.', [{ label:'OK', cls:'pri' }]); return; }
+    const okP = data.players.filter(p => p && p.id && p.name), okG = data.games.filter(g => g && g.id && g.cfg && Array.isArray(g.players) && Array.isArray(g.turns));
+    const skipped = (data.players.length - okP.length) + (data.games.length - okG.length);
+    const go = await ask('Backup wiederherstellen?', okP.length + ' Spieler und ' + okG.length + ' Partien' + (skipped ? ' (' + skipped + ' fehlerhafte Einträge übersprungen)' : '') + '. Die aktuellen Daten auf diesem Gerät werden ersetzt.', [{ label:'Ersetzen', cls:'dan', value:true }, { label:'Abbrechen', value:false }]);
+    if (!go) return;
+    players = okP.map(p => Object.assign({ color:COLORS[0], archived:false, created:Date.now() }, p));
+    games = okG.map(g => Object.assign({ status:'done', pending:[], created:Date.now(), updated:Date.now() }, g));
+    const keepBackup = settings.lastBackup;
+    settings = Object.assign(defaultSettings(), data.settings || {}); settings.lastBackup = keepBackup || settings.lastBackup;
+    await savePlayers(); await saveGames(); await saveSettings();
+    toast('Wiederhergestellt'); showTab('settings');
+  };
+  reader.readAsText(file);
+});
+
+/* ===== Neues Spiel ===== */
+function openNewGame(order){
+  const act = players.filter(p => !p.archived);
+  if (!act.length){ ask('Keine Spieler', 'Lege zuerst mindestens einen Spieler an.', [{ label:'Spieler anlegen', cls:'pri', action:() => { showTab('players'); openPlayerSheet(null); } }, { label:'Abbrechen' }]); return; }
+  const c = settings.lastCfg || defaultSettings().lastCfg;
+  ng = { start:c.start, custom:[101,301,501,701,1001].includes(c.start) ? '' : String(c.start), inRule:c.inRule, outRule:c.outRule, legsBo:c.legsBo, setsBo:c.setsBo,
+    order:(order || []).filter(id => act.some(p => p.id === id)) };
+  renderNewGame(); openSheet('newGameSheet');
+}
+function renderNewGame(){
+  const chip = (act, val, on, label) => '<button class="chip' + (on ? ' on' : '') + '" data-act="' + act + '" data-v="' + val + '">' + label + '</button>';
+  const act = players.filter(p => !p.archived);
+  const isCustom = ![101,301,501,701,1001].includes(ng.start) || ng.custom !== '';
+  let h = '<div class="field"><label>Startpunkte</label><div class="chips">' + [101,301,501,701,1001].map(v => chip('ngStart', v, !isCustom && ng.start === v, v)).join('') + chip('ngStart', 'x', isCustom, 'Andere') + '</div>' +
+    (isCustom ? '<input type="text" id="ngCustom" inputmode="numeric" placeholder="z. B. 401" value="' + esc(ng.custom) + '" style="margin-top:10px">' : '') + '</div>' +
+    '<div class="field"><label>Einstieg</label><div class="chips">' + chip('ngIn', 'single', ng.inRule === 'single', 'Single-In') + chip('ngIn', 'double', ng.inRule === 'double', 'Double-In') + '</div></div>' +
+    '<div class="field"><label>Ausstieg</label><div class="chips">' + chip('ngOut', 'double', ng.outRule === 'double', 'Double-Out') + chip('ngOut', 'master', ng.outRule === 'master', 'Master-Out') + chip('ngOut', 'single', ng.outRule === 'single', 'Single-Out') + '</div></div>' +
+    '<div class="field"><label>Legs pro Set</label><div class="chips">' + [1,3,5,7,9,11].map(v => chip('ngLegs', v, ng.legsBo === v, v === 1 ? '1' : 'BO' + v)).join('') + '</div></div>' +
+    '<div class="field"><label>Sets</label><div class="chips">' + [1,3,5,7].map(v => chip('ngSets', v, ng.setsBo === v, v === 1 ? 'Ohne Sets' : 'BO' + v)).join('') + '</div></div>' +
+    '<div class="field"><label>Spieler und Reihenfolge (antippen zum Auswählen)</label><div class="list">';
+  const sel = ng.order.map(id => playerById(id)), rest = act.filter(p => !ng.order.includes(p.id));
+  sel.forEach((p, i) => { h += '<div class="selp"><span class="num">' + (i + 1) + '</span><button class="grow" style="text-align:left" data-act="ngToggle" data-id="' + p.id + '"><b>' + esc(p.name) + '</b></button>' +
+    (i > 0 ? '<button class="mv" data-act="ngUp" data-id="' + p.id + '" aria-label="nach oben">↑</button>' : '') + '</div>'; });
+  rest.forEach(p => { h += '<div class="selp"><span class="num off">＋</span><button class="grow" style="text-align:left" data-act="ngToggle" data-id="' + p.id + '">' + esc(p.name) + '</button></div>'; });
+  h += '</div>' + (ng.order.length > 1 ? '<button class="btn sec" data-act="ngShuffle">🎲 Reihenfolge zufällig</button>' : '') + '</div>' +
+    '<button class="btn" data-act="ngStartGame"' + (ng.order.length ? '' : ' style="opacity:.5"') + '>Spiel starten</button>';
+  $('newGameBody').innerHTML = h;
+}
+async function startGameFromNg(){
+  if (!ng.order.length){ toast('Mindestens 1 Spieler wählen'); return; }
+  let start = ng.start;
+  const ci = $('ngCustom');
+  if (ci){ start = parseInt(String(ci.value).replace(/\D/g, ''), 10); if (!(start >= 2 && start <= 9999)){ toast('Startpunkte 2 bis 9999'); return; } }
+  const cfg = { start, inRule:ng.inRule, outRule:ng.outRule, legsBo:ng.legsBo, setsBo:ng.setsBo };
+  settings.lastCfg = cfg; saveSettings();
+  createGame(cfg, ng.order.slice());
+  closeSheet('newGameSheet');
+}
+function createGame(cfg, order){
+  const g = { id:uid(), mode:'x01', cfg, players:order, turns:[], pending:[], inputMode:settings.inputMode, status:'running', winner:null, created:Date.now(), updated:Date.now(), ended:null };
+  games.push(g); saveGames(); openGame(g.id);
+}
+
+/* ===== Spielansicht ===== */
+function curGame(){ return games.find(g => g.id === activeGameId); }
+function openGame(id){
+  const g = games.find(x => x.id === id); if (!g) return;
+  ['play','players','stats','settings'].forEach(v => $('view-' + v).hidden = true);
+  $('view-game').hidden = false; activeGameId = id; totalBuf = ''; dartMod = 1;
+  document.body.classList.add('ingame'); $('tabbar').hidden = true; $('pad').hidden = false;
+  $('btnTopLeft').hidden = false; $('btnTopRight').hidden = false;
+  renderGame(); window.scrollTo(0, 0); measureBars();
+}
+function previewRem(g, st){
+  const pid = g.players[st.cur];
+  if (!g.pending.length) return { rem:st.rem[pid], isIn:st.isIn[pid] };
+  const r = evalTurn({ d:g.pending }, st.rem[pid], st.isIn[pid], g.cfg);
+  return { rem:st.rem[pid] - r.scored, isIn:r.inNow };
+}
+function renderGame(){
+  const g = curGame(); if (!g) return;
+  const st = replay(g), cfg = g.cfg;
+  $('topTitle').textContent = cfg.start + ' · ' + (cfg.setsBo > 1 ? 'Set ' + st.setNo + ' · ' : '') + 'Leg ' + st.legNo;
+  const curPid = st.done ? null : g.players[st.cur];
+  const gameAvg = {}; st.turns.forEach(r => { const a = gameAvg[r.p] || (gameAvg[r.p] = { p:0, d:0 }); a.p += r.scored; a.d += r.darts; });
+  let h = '<div class="pcards">';
+  g.players.forEach(pid => {
+    const p = playerById(pid), on = pid === curPid;
+    const pr = on ? previewRem(g, st) : { rem:st.rem[pid], isIn:st.isIn[pid] };
+    const lt = st.lastTurn[pid], a = gameAvg[pid];
+    let co = '';
+    if (on && pr.isIn){ const left = 3 - g.pending.length; const c = pr.rem <= 180 ? checkout(pr.rem, left, cfg.outRule) : null; if (c) co = c.join(' · '); }
+    h += '<div class="pcard' + (on ? ' on' : '') + '" id="pc-' + pid + '"><div class="nm"><i style="background:' + esc(p.color) + '"></i>' + esc(p.name) + '</div>' +
+      '<div class="rem">' + pr.rem + '</div>' +
+      (!pr.isIn ? '<div class="notin">Noch nicht eingestiegen</div>' : '<div class="co">' + esc(co) + '</div>') +
+      '<div class="meta">' + (cfg.setsBo > 1 ? 'Sets ' + st.setWins[pid] + ' · ' : '') + 'Legs ' + st.legWins[pid] + ' · Ø ' + (a && a.d ? num(a.p / a.d * 3, 1) : '–') +
+      (lt ? ' · Letzte: ' + (lt.bust ? 'Bust' : lt.scored) : '') + '</div></div>';
+  });
+  h += '</div>';
+  if (st.done) h += '<div class="card" style="margin-top:12px;text-align:center"><b>🏆 ' + esc(playerById(st.winner).name) + ' gewinnt</b><div class="muted small">Mit ↶ lässt sich der letzte Wurf zurücknehmen.</div><button class="btn" style="margin-top:10px" data-act="rematch">Revanche</button><button class="btn sec" data-act="gameExit">Zur Übersicht</button></div>';
+  $('view-game').innerHTML = h;
+  renderPad(g, st);
+  const el = curPid && $('pc-' + curPid); if (el && g.players.length > 4) el.scrollIntoView({ block:'nearest' });
+}
+function renderPad(g, st){
+  const mode = g.inputMode || 'total';
+  let h = '<div class="padhead"><div class="seg"><button data-act="inputMode" data-mode="total" class="' + (mode === 'total' ? 'on' : '') + '">Gesamt</button><button data-act="inputMode" data-mode="dart" class="' + (mode === 'dart' ? 'on' : '') + '">Pro Pfeil</button></div>';
+  if (mode === 'total'){
+    h += '<div class="disp">' + (totalBuf || '<span class="muted">0</span>') + '</div><button class="undo" data-act="undo">↶</button></div>';
+    h += '<div class="quick">' + [26,41,45,60,81,85,100,140,180].map(v => '<button data-act="quick" data-v="' + v + '">' + v + '</button>').join('') + '<button data-act="quickRest">Rest</button></div>';
+    h += '<div class="keys k3">' + [1,2,3,4,5,6,7,8,9].map(n => '<button data-act="digit" data-v="' + n + '">' + n + '</button>').join('') +
+      '<button data-act="backspace">⌫</button><button data-act="digit" data-v="0">0</button><button class="ok" data-act="submitTotal">OK</button></div>';
+  } else {
+    h += '<div class="slots">' + [0,1,2].map(i => { const d = g.pending[i]; return '<div class="slot' + (d ? ' f' : '') + '">' + (d ? dartLabel(d) : '') + '</div>'; }).join('') + '</div><button class="undo" data-act="undo">↶</button></div>';
+    h += '<div class="keys k5" style="margin-bottom:6px"><button class="mod' + (dartMod === 2 ? ' on' : '') + '" data-act="mod" data-v="2">Double</button><button class="mod t' + (dartMod === 3 ? ' on' : '') + '" data-act="mod" data-v="3">Triple</button>' +
+      '<button data-act="dart" data-s="25" data-m="1">25</button><button data-act="dart" data-s="25" data-m="2">Bull</button><button data-act="dart" data-s="0" data-m="1">Miss</button></div>';
+    h += '<div class="keys k5">'; for (let n = 1; n <= 20; n++) h += '<button data-act="dart" data-s="' + n + '">' + n + '</button>'; h += '</div>';
+  }
+  $('pad').innerHTML = h;
+  if (st && st.done) $('pad').querySelectorAll('button:not([data-act="undo"])').forEach(b => b.disabled = true);
+  measureBars();
+}
+function updateTotalDisplay(){ const d = $('pad').querySelector('.disp'); if (d) d.innerHTML = totalBuf || '<span class="muted">0</span>'; }
+async function submitTotal(){
+  const g = curGame(); if (!g) return;
+  const st = replay(g); if (st.done) return;
+  const v = parseInt(totalBuf || '0', 10), cfg = g.cfg, pid = g.players[st.cur], rem = st.rem[pid], out = cfg.outRule;
+  if (v > 180 || IMPOSSIBLE.has(v)){ toast(v + ' ist nicht möglich'); totalBuf = ''; updateTotalDisplay(); return; }
+  const turn = { t:v };
+  if (v === rem){
+    const md = minDarts(rem, out);
+    if (!md){ toast(rem + ' ist nicht checkbar'); return; }
+    const opts = [1,2,3].filter(x => x >= md);
+    const fd = opts.length === 1 ? opts[0] : await ask('Checkout ' + rem, 'Mit wie vielen Pfeilen?', opts.map(x => ({ label:x + (x === 1 ? ' Pfeil' : ' Pfeile'), value:x, cls:'pri' })).concat([{ label:'Abbrechen' }]));
+    if (fd == null) return;
+    turn.fd = fd;
+    if (settings.askDouble && out !== 'single'){
+      const dd = await ask('Pfeile aufs Doppel', 'Wie viele Pfeile gingen aufs Doppel (inkl. Treffer)?', [1,2,3].filter(x => x <= fd).map(x => ({ label:String(x), value:x })), 'grid3');
+      if (dd == null) return; turn.dd = dd;
+    }
+  } else if (settings.askDouble && out !== 'single' && rem <= 50 && st.isIn[pid]){
+    const dd = await ask('Pfeile aufs Doppel', 'Rest war ' + rem + '. Wie viele Pfeile gingen aufs Doppel?', [0,1,2,3].map(x => ({ label:String(x), value:x })), 'grid4');
+    if (dd == null) return; turn.dd = dd;
+  }
+  commitTurn(g, turn);
+}
+function commitTurn(g, turn){
+  g.turns.push(turn); g.pending = []; g.updated = Date.now(); totalBuf = ''; dartMod = 1;
+  const st = replay(g), rec = st.turns[st.turns.length - 1];
+  if (st.done){ g.status = 'done'; g.winner = st.winner; g.ended = Date.now(); }
+  saveGames(); renderGame();
+  if (st.done) toast('🏆 ' + playerById(st.winner).name + ' gewinnt!');
+  else if (rec && rec.fin) toast('Leg ' + playerById(rec.p).name + ' (' + rec.legDarts + ' Pfeile)');
+  else if (rec && rec.bust) toast('Bust');
+  else if (rec && rec.scored === 180) toast('🎯 180!');
+}
+function addDart(s, m){
+  const g = curGame(); if (!g) return;
+  const st = replay(g); if (st.done) return;
+  if (s === 0) m = 1;
+  if (s === 25 && m === 3) m = 1;
+  g.pending.push([s, m]); dartMod = 1;
+  const pid = g.players[st.cur], r = evalTurn({ d:g.pending }, st.rem[pid], st.isIn[pid], g.cfg);
+  if (r.bust || r.fin || g.pending.length === 3) commitTurn(g, { d:g.pending.slice() });
+  else { g.updated = Date.now(); saveGames(); renderGame(); }
+}
+function undo(){
+  const g = curGame(); if (!g) return;
+  if (g.pending.length){ g.pending.pop(); }
+  else if (totalBuf){ totalBuf = ''; }
+  else if (g.turns.length){
+    const last = g.turns.pop();
+    if (last.d && last.d.length > 1){ g.pending = last.d.slice(0, -1); g.inputMode = 'dart'; }
+    if (g.status === 'done'){ g.status = 'running'; g.winner = null; g.ended = null; }
+  } else { toast('Nichts rückgängig zu machen'); return; }
+  g.updated = Date.now(); saveGames(); renderGame();
+}
+
+/* ===== Aktionen (Event-Delegation) ===== */
+const ACTIONS = {
+  tab: b => showTab(b.dataset.tab),
+  newGame: () => openNewGame(),
+  openGame: b => openGame(b.dataset.id),
+  gameDetail: b => openGameDetail(b.dataset.id),
+  addPlayer: () => openPlayerSheet(null),
+  playerStats: b => { statsPlayerId = b.dataset.id; renderPlayerStats(); openSheet('playerStatsSheet'); },
+  editPlayerFromStats: () => { const id = statsPlayerId; closeSheet('playerStatsSheet'); openPlayerSheet(id); },
+  pickColor: b => { editColor = b.dataset.color; renderColors(); },
+  savePlayer: async () => {
+    const name = $('playerName').value.trim();
+    if (!name){ toast('Name fehlt'); return; }
+    if (players.some(p => p.id !== editPlayerId && p.name.toLowerCase() === name.toLowerCase())){ toast('Name existiert schon'); return; }
+    if (editPlayerId){ const p = players.find(x => x.id === editPlayerId); p.name = name; p.color = editColor; }
+    else players.push({ id:uid(), name, color:editColor, archived:false, created:Date.now() });
+    await savePlayers(); closeSheet('playerSheet'); if (currentTab === 'players') renderPlayers();
+  },
+  toggleArchive: async () => { const p = players.find(x => x.id === editPlayerId); if (!p) return; p.archived = !p.archived; await savePlayers(); closeSheet('playerSheet'); renderPlayers(); },
+  closeSheet: b => closeSheet(b.dataset.sheet),
+  period: b => { statsPeriod = Number(b.dataset.days); if (!$('playerStatsSheet').hidden) renderPlayerStats(); if (currentTab === 'stats') renderStats(); },
+  backup: () => doBackup(),
+  import: () => $('importFile').click(),
+  saveBackupDays: () => { const v = parseInt(String($('backupDays').value).replace(/\D/g, ''), 10); if (!(v >= 1 && v <= 3650)){ toast('1 bis 3650 Tage'); return; } settings.backupDays = v; saveSettings(); toast('Erinnerung alle ' + v + ' Tage'); },
+  setInput: b => { settings.inputMode = b.dataset.mode; saveSettings(); renderSettings(); },
+  toggleAskDouble: () => { settings.askDouble = !settings.askDouble; saveSettings(); renderSettings(); },
+  ngStart: b => { if (b.dataset.v === 'x'){ ng.custom = ng.custom || String(ng.start); ng.start = 0; } else { ng.start = Number(b.dataset.v); ng.custom = ''; } renderNewGame(); const ci = $('ngCustom'); if (ci) ci.focus(); },
+  ngIn: b => { ng.inRule = b.dataset.v; renderNewGame(); },
+  ngOut: b => { ng.outRule = b.dataset.v; renderNewGame(); },
+  ngLegs: b => { ng.legsBo = Number(b.dataset.v); renderNewGame(); },
+  ngSets: b => { ng.setsBo = Number(b.dataset.v); renderNewGame(); },
+  ngToggle: b => { const id = b.dataset.id, i = ng.order.indexOf(id); if (i >= 0) ng.order.splice(i, 1); else ng.order.push(id); renderNewGame(); },
+  ngUp: b => { const i = ng.order.indexOf(b.dataset.id); if (i > 0){ const t = ng.order[i - 1]; ng.order[i - 1] = ng.order[i]; ng.order[i] = t; } renderNewGame(); },
+  ngShuffle: () => { for (let i = ng.order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = ng.order[i]; ng.order[i] = ng.order[j]; ng.order[j] = t; } renderNewGame(); },
+  ngStartGame: () => startGameFromNg(),
+  gameExit: () => { showTab('play'); },
+  gameMenu: async () => {
+    const g = curGame(); if (!g) return;
+    const v = await ask('Spiel', cfgLabel(g.cfg), [{ label:'Spiel pausieren', value:'pause' }, { label:'Abbrechen, Statistik behalten', value:'abort' }, { label:'Abbrechen und löschen', cls:'dan', value:'del' }, { label:'Zurück', value:null }]);
+    if (v === 'pause') showTab('play');
+    else if (v === 'abort'){ g.status = 'aborted'; g.ended = Date.now(); g.pending = []; await saveGames(); showTab('play'); }
+    else if (v === 'del'){ games = games.filter(x => x.id !== g.id); await saveGames(); showTab('play'); }
+  },
+  rematch: () => { const g = curGame(); if (!g) return; const o = g.players.slice(1).concat(g.players.slice(0, 1)); createGame(Object.assign({}, g.cfg), o); },
+  deleteGame: async b => {
+    const ok = await ask('Partie löschen?', 'Die Partie und ihre Statistik werden entfernt.', [{ label:'Löschen', cls:'dan', value:true }, { label:'Abbrechen', value:false }]);
+    if (!ok) return; games = games.filter(x => x.id !== b.dataset.id); await saveGames(); closeSheet('gameDetailSheet');
+    if (currentTab === 'stats') renderStats(); if (currentTab === 'play') renderPlay(); if (!$('playerStatsSheet').hidden) renderPlayerStats();
+  },
+  inputMode: b => { const g = curGame(); if (!g) return; if (g.pending.length){ toast('Erst Aufnahme abschliessen oder ↶'); return; } g.inputMode = b.dataset.mode; totalBuf = ''; saveGames(); renderGame(); },
+  digit: b => { if (totalBuf.length >= 3) return; totalBuf = (totalBuf === '0' ? '' : totalBuf) + b.dataset.v; updateTotalDisplay(); },
+  backspace: () => { totalBuf = totalBuf.slice(0, -1); updateTotalDisplay(); },
+  quick: b => { totalBuf = b.dataset.v; updateTotalDisplay(); submitTotal(); },
+  quickRest: () => { const g = curGame(); if (!g) return; const st = replay(g); if (st.done) return; const r = st.rem[g.players[st.cur]]; if (r > 180){ toast('Rest über 180'); return; } totalBuf = String(r); updateTotalDisplay(); submitTotal(); },
+  submitTotal: () => submitTotal(),
+  mod: b => { const v = Number(b.dataset.v); dartMod = dartMod === v ? 1 : v; const g = curGame(); renderPad(g, replay(g)); },
+  dart: b => addDart(Number(b.dataset.s), b.dataset.m ? Number(b.dataset.m) : dartMod),
+  undo: () => undo()
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const fn = ACTIONS[b.dataset.act]; if (fn) fn(b, e);
+});
+document.addEventListener('input', e => { if (e.target.id === 'ngCustom' && ng) ng.custom = e.target.value; });
+
+/* ===== Layout (Anhang A) ===== */
+function measureBars(){
+  const r = document.documentElement.style;
+  r.setProperty('--topbar-h', document.querySelector('header.topbar').offsetHeight + 'px');
+  const pad = $('pad'), nav = document.querySelector('nav.tabbar');
+  r.setProperty('--tabbar-h', (pad.hidden ? nav.offsetHeight : pad.offsetHeight) + 'px');
+}
+measureBars();
+window.addEventListener('resize', measureBars);
+window.addEventListener('orientationchange', () => setTimeout(measureBars, 150));
+window.addEventListener('pageshow', measureBars);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') measureBars(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureBars);
+function fixFixedLayoutAfterKeyboard(){ window.scrollTo(0, window.scrollY); document.body.style.display = 'none'; void document.body.offsetHeight; document.body.style.display = ''; }
+document.addEventListener('focusout', e => { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) setTimeout(fixFixedLayoutAfterKeyboard, 50); });
+
+function fitSheets(){
+  const vv = window.visualViewport;
+  document.querySelectorAll('.sheet:not([hidden])').forEach(s => {
+    if (vv){ s.style.top = vv.offsetTop + 'px'; s.style.height = vv.height + 'px'; s.style.bottom = 'auto'; }
+    else { s.style.top = ''; s.style.height = ''; s.style.bottom = ''; }
+  });
+  keepFocusVisible();
+}
+function keepFocusVisible(){
+  const el = document.activeElement;
+  if (!el || !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return;
+  const s = el.closest('.sheet'); if (!s) return;
+  const head = s.querySelector('.sheet-head');
+  const top = s.getBoundingClientRect().top + (head ? head.offsetHeight : 0) + 8;
+  const bottom = s.getBoundingClientRect().bottom - 12;
+  const r = el.getBoundingClientRect();
+  if (r.bottom > bottom) s.scrollTop += r.bottom - bottom; else if (r.top < top) s.scrollTop -= top - r.top;
+}
+if (window.visualViewport){ visualViewport.addEventListener('resize', fitSheets); visualViewport.addEventListener('scroll', fitSheets); }
+document.addEventListener('focusin', () => setTimeout(keepFocusVisible, 50));
+function openSheet(id){ const s = $(id); s.hidden = false; s.scrollTop = 0; document.body.classList.add('locked'); fitSheets(); }
+function closeSheet(id){ const s = $(id); s.hidden = true; s.style.top = s.style.height = s.style.bottom = '';
+  if (!document.querySelector('.sheet:not([hidden])')) document.body.classList.remove('locked'); }
+
+/* ===== Start ===== */
+(async function init(){
+  const p = await Storage.get(K_PLAYERS), g = await Storage.get(K_GAMES), s = await Storage.get(K_SETTINGS);
+  players = Array.isArray(p) ? p : [];
+  games = Array.isArray(g) ? g.map(x => Object.assign({ pending:[], inputMode:'total', status:'done' }, x)) : [];
+  settings = Object.assign(defaultSettings(), s || {});
+  if (!s) await saveSettings();
+  prepareBackupFile();
+  showTab('play');
+})();
+window.addEventListener('load', () => { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW', e)); });
+</script>
+</body>
+</html>
