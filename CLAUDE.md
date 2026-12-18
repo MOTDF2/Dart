@@ -4,7 +4,7 @@ Private Offline-PWA zum Zählen von Dartspielen zuhause, mit Spielerprofilen und
 
 - Repository: https://github.com/MOTDF2/Dart (öffentlich)
 - Hosting-URL: https://motdf2.github.io/Dart/
-- Stand: Phase 1–3, Version 3 (CACHE_NAME `dart-zuhause-v3`)
+- Stand: Phase 1–3, Version 4 (CACHE_NAME `dart-zuhause-v4`)
 
 ## Dateien
 | Datei | Zweck |
@@ -53,6 +53,7 @@ JSON `{app:'dart-zuhause', version:2, exported, players, games, settings}` (v2 s
   - Halve-It: 12, 13, 14, Doppel, 15, 16, 17, Triple, 18, 19, 20, Bull; ohne Treffer halbieren (abgerundet), Start 0.
   - Bob's 27: Start 27, D1–D20, Bull; Treffer +Wert, Runde ohne Treffer −Wert; optional raus bei ≤ 0.
   - 121: 9 Pfeile pro Versuch; geschafft → +1, sonst gleiche Zahl.
+- «Neues Spiel» gegliedert in Modus / Einstellungen / Spieler. Jeder Titel hat einen Info-Knopf (ⓘ); Texte in `INFO` (Schlüssel `modus.feld`, `grp.Gruppe`, `players`), Kurzbeschreibungen der Modi in `MODE_SHORT`. Neue Einstellung → auch INFO-Text ergänzen.
 - Siegquote der weiteren Modi ohne Solo-Spiele. Trefferbild nur aus Pfeil-Eingabe mit vollem Tastenfeld (X01, Cricket, Halve-It, Count Up).
 
 ## iOS
