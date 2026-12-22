@@ -1,11 +1,13 @@
 /* index.html/manifest/Navigationen network-first mit no-store, Icons cache-first.
    Bei JEDER Auslieferung CACHE_NAME hochzählen. */
-const CACHE_NAME = 'dart-zuhause-v4';
+const CACHE_NAME = 'dart-zuhause-v5';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
-  self.skipWaiting();
-  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(CORE)).catch(() => {}));
+  /* Nur wenn alle Dateien im neuen Cache liegen, übernimmt die neue Version. Sonst bleibt die alte samt Cache aktiv. */
+  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' }))))
+    .catch(err => caches.delete(CACHE_NAME).then(() => { throw err; }))
+    .then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()

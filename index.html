@@ -12,10 +12,10 @@
 <meta name="theme-color" content="#1B6E45">
 <style>
 :root{--bg:#F4F2EE;--surface:#FFFFFF;--surface2:#ECE9E3;--text:#1D1D1F;--muted:#6B6B70;--line:#DEDAD3;
-  --accent:#1B6E45;--accent-soft:#DCEFE4;--red:#C8102E;--red-soft:#F8DDE1;--warn:#9A5B00;--warn-soft:#FBEBCF;}
+  --accent:#1B6E45;--accent-soft:#DCEFE4;--red:#C8102E;--red-soft:#F8DDE1;--warn:#9A5B00;--warn-soft:#FBEBCF;--on-accent:#FFFFFF;}
 @media (prefers-color-scheme: dark){
   :root{--bg:#121314;--surface:#1E1F21;--surface2:#2A2B2E;--text:#F2F2F3;--muted:#A0A0A6;--line:#333539;
-    --accent:#3FAE74;--accent-soft:#1D3A2A;--red:#FF5A6E;--red-soft:#3F1E24;--warn:#E0A84B;--warn-soft:#3A2E17;}
+    --accent:#3FAE74;--accent-soft:#1D3A2A;--red:#FF5A6E;--red-soft:#3F1E24;--warn:#E0A84B;--warn-soft:#3A2E17;--on-accent:#0C1510;}
 }
 [hidden]{display:none !important;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -40,7 +40,7 @@ main{padding:14px 14px 24px;max-width:720px;margin:0 auto;}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;}
 .muted{color:var(--muted);}
 .small{font-size:13px;}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;background:var(--accent);color:#fff;font-weight:600;font-size:17px;text-align:center;}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:17px;text-align:center;}
 .btn.sec{background:var(--surface);color:var(--text);border:1px solid var(--line);}
 .btn.danger{background:var(--red-soft);color:var(--red);}
 .btn + .btn{margin-top:10px;}
@@ -52,15 +52,15 @@ main{padding:14px 14px 24px;max-width:720px;margin:0 auto;}
 .li:last-child{border-bottom:0;}
 .li .grow{flex:1;min-width:0;}
 .li .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.dot{width:30px;height:30px;border-radius:15px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;}
+.dot{width:30px;height:30px;border-radius:15px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;box-shadow:0 0 0 1px var(--line);}
 .chips{display:flex;flex-wrap:wrap;gap:8px;}
 .chip{padding:9px 14px;border-radius:20px;background:var(--surface);border:1px solid var(--line);font-size:15px;}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600;}
 .field{margin-bottom:14px;}
 .field label{display:block;font-size:13px;color:var(--muted);margin:0 2px 6px;}
 .field input[type=text]{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);}
 .banner{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:12px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:center;}
-.banner button{background:var(--warn);color:#fff;border-radius:8px;padding:8px 12px;font-weight:600;font-size:14px;flex:none;}
+.banner button{background:var(--warn);color:var(--on-accent);border-radius:8px;padding:8px 12px;font-weight:600;font-size:14px;flex:none;}
 .empty{text-align:center;padding:28px 12px;color:var(--muted);}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;}
@@ -77,11 +77,11 @@ table.tbl th{font-size:12px;color:var(--muted);font-weight:600;}
 .toggle.on::after{left:23px;}
 /* Spiel */
 body.ingame nav.tabbar{display:none;}
-.pcards{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.pcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
 .pcard{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 12px;scroll-margin-top:calc(var(--topbar-h,64px) + 8px);scroll-margin-bottom:calc(var(--tabbar-h,72px) + 8px);}
 .pcard.on{border-color:var(--accent);background:var(--accent-soft);}
 .pcard .nm{font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;}
-.pcard .nm i{width:10px;height:10px;border-radius:5px;flex:none;}
+.pcard .nm i{width:12px;height:12px;border-radius:6px;flex:none;border:1px solid var(--muted);}
 .pcard .rem{font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;}
 .pcard .meta{font-size:12px;color:var(--muted);}
 .pcard .co{font-size:13px;font-weight:600;color:var(--accent);min-height:18px;}
@@ -105,11 +105,35 @@ body.ingame nav.tabbar{display:none;}
 .keys.k5{grid-template-columns:repeat(5,1fr);}
 .keys button{height:52px;border-radius:10px;background:var(--surface2);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;}
 .keys.k5 button{height:46px;font-size:19px;}
-.keys button.ok{background:var(--accent);color:#fff;}
+.keys button.ok{background:var(--accent);color:var(--on-accent);}
 .keys button.mod{font-size:15px;}
-.keys button.mod.on{background:var(--accent);color:#fff;}
-.keys button.mod.on.t{background:var(--red);}
+.keys button.mod.on{background:var(--accent);color:var(--on-accent);}
+.keys button.mod.on.t{background:var(--red);color:var(--on-accent);}
 .keys button:active{filter:brightness(.88);}
+.keys.k6{grid-template-columns:repeat(6,1fr);}
+.donebtns{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;}
+.donebtns button{height:52px;border-radius:12px;background:var(--surface2);font-weight:600;padding:0 14px;}
+.donebtns button.ok{background:var(--accent);color:var(--on-accent);}
+.pcards.n1{grid-template-columns:1fr;}
+.pcards.n1 .rem{font-size:clamp(56px,16vh,120px);}
+.pcards.n2 .rem{font-size:min(11vh,18vw,84px);letter-spacing:-.02em;}
+.pcards.n2.wide .rem{font-size:min(10vh,14vw,66px);}
+.pcards.n1 .co,.pcards.n2 .co{font-size:17px;min-height:23px;}
+.pcards.n1 .nm,.pcards.n2 .nm{font-size:18px;}
+.pcards.n1 .meta,.pcards.n2 .meta{font-size:13px;}
+#storageAlert{position:fixed;left:8px;right:8px;top:calc(var(--topbar-h,64px) + 6px);z-index:65;background:var(--red-soft);color:var(--text);border:1px solid var(--red);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;}
+#storageAlert span{flex:1 1 100%;}
+#storageAlert button{padding:9px 14px;border-radius:9px;background:var(--red);color:var(--on-accent);font-weight:600;font-size:15px;}
+.sheet-foot{position:sticky;bottom:0;z-index:2;background:var(--bg);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));}
+.sheet-foot .btn{max-width:692px;margin:0 auto;}
+#newGameSheet{padding-bottom:0;}
+@media (max-height:740px){
+  main{padding-top:8px;padding-bottom:8px;}
+  .keys button{height:44px;}.keys.k5 button,.keys.k6 button{height:40px;}
+  .bigbtns button{min-height:52px;}
+  .ctable th,.ctable td{padding:3px 4px;font-size:17px;}
+  .pcard{padding:7px 10px;}.pcard .rem{font-size:32px;}
+}
 /* Sheets (Anhang A4) */
 .sheet{position:fixed;left:0;right:0;top:0;bottom:0;z-index:50;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;
   -webkit-overflow-scrolling:touch;background:var(--bg);padding-bottom:calc(24px + env(safe-area-inset-bottom));}
@@ -125,14 +149,14 @@ body.ingame nav.tabbar{display:none;}
 .modal-btns.grid4{grid-template-columns:repeat(4,1fr);}
 .modal-btns.grid3{grid-template-columns:repeat(3,1fr);}
 .modal-btns button{padding:14px 8px;border-radius:12px;background:var(--surface2);font-weight:600;font-size:17px;}
-.modal-btns button.pri{background:var(--accent);color:#fff;}
+.modal-btns button.pri{background:var(--accent);color:var(--on-accent);}
 .modal-btns button.dan{background:var(--red-soft);color:var(--red);}
-#toast{position:fixed;left:50%;top:calc(var(--topbar-h,64px) + 10px);transform:translateX(-50%);z-index:70;background:var(--text);color:var(--bg);
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 11px);width:max-content;max-width:calc(100% - 128px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateX(-50%);z-index:70;background:var(--text);color:var(--bg);
   padding:10px 18px;border-radius:20px;font-weight:700;font-size:17px;pointer-events:none;opacity:0;transition:opacity .2s;}
 #toast.show{opacity:1;}
 .selp{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);}
 .selp:last-child{border-bottom:0;}
-.selp .num{width:26px;height:26px;border-radius:13px;background:var(--accent);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none;}
+.selp .num{width:26px;height:26px;border-radius:13px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none;}
 .selp .num.off{background:var(--surface2);color:var(--muted);}
 .selp .grow{flex:1;}
 .selp .mv{width:36px;height:36px;border-radius:18px;background:var(--surface2);flex:none;}
@@ -152,7 +176,7 @@ body.ingame nav.tabbar{display:none;}
 .ctable .closed{color:var(--accent);}
 .bigbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .bigbtns button{min-height:64px;border-radius:12px;background:var(--surface2);font-size:18px;font-weight:700;padding:6px;}
-.bigbtns button.ok{background:var(--accent);color:#fff;}
+.bigbtns button.ok{background:var(--accent);color:var(--on-accent);}
 .bigbtns button.no{background:var(--red-soft);color:var(--red);}
 .keys.k3 button.mod{height:58px;line-height:1.1;font-size:17px;}
 .rules{font-size:14px;color:var(--muted);}
@@ -189,6 +213,7 @@ body.ingame nav.tabbar{display:none;}
 </nav>
 
 <div id="pad" hidden></div>
+<div id="storageAlert" hidden role="alert"><span id="storageAlertText"></span><button data-act="backup">Backup</button><button id="storageReload" data-act="reload">Neu laden</button></div>
 
 <!-- Spieler anlegen / bearbeiten -->
 <div class="sheet" id="playerSheet" hidden>
@@ -206,6 +231,7 @@ body.ingame nav.tabbar{display:none;}
 <div class="sheet" id="newGameSheet" hidden>
   <div class="sheet-head"><button class="iconbtn" data-act="closeSheet" data-sheet="newGameSheet">✕</button><h2 id="ngTitle">Neues Spiel</h2></div>
   <div class="sheet-body" id="newGameBody"></div>
+  <div class="sheet-foot"><button class="btn" id="btnStartGame" data-act="ngStartGame">Spiel starten</button></div>
 </div>
 
 <!-- Spieler-Statistik -->
@@ -228,20 +254,34 @@ body.ingame nav.tabbar{display:none;}
 'use strict';
 /* ===== Speicher (IndexedDB) – Name und Keys nie ändern ===== */
 const IDB_NAME = 'dart-zuhause-db', IDB_STORE = 'kv';
-const idbPromise = new Promise((resolve, reject) => {
-  const req = indexedDB.open(IDB_NAME, 1);
-  req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
-  req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error);
-});
+let idbConn = null;
+function withTimeout(p, ms, what){ let t; return Promise.race([p, new Promise((_, rej) => { t = setTimeout(() => rej(new Error(what + ': keine Antwort')), ms); })]).finally(() => clearTimeout(t)); }
+function openDb(){
+  if (idbConn) return idbConn;
+  const p = withTimeout(new Promise((resolve, reject) => {
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
+    req.onsuccess = () => { const db = req.result; db.onclose = () => { if (idbConn === p) idbConn = null; }; db.onversionchange = () => { db.close(); if (idbConn === p) idbConn = null; }; resolve(db); };
+    req.onerror = () => reject(req.error);
+  }), 6000, 'Speicher öffnen');
+  return (idbConn = p);
+}
+/* iOS kann die Verbindung im Hintergrund kappen (WebKit-Bug 277615): neu öffnen und nochmals versuchen. Wirft, wenn alle Versuche scheitern. */
+async function idbTry(fn){
+  let err;
+  for (let i = 0; i < 3; i++){
+    try { const db = await openDb(); return await withTimeout(fn(db), 6000, 'Speicher'); }
+    catch(e){ err = e; idbConn = null; if (i < 2) await new Promise(r => setTimeout(r, 150 * (i + 1))); }
+  }
+  throw err;
+}
 const Storage = {
-  async get(key){ try{ const db = await idbPromise; return await new Promise((res, rej) => {
+  get(key){ return idbTry(db => new Promise((res, rej) => {
     const r = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(key);
-    r.onsuccess = () => res(r.result !== undefined ? r.result : null); r.onerror = () => rej(r.error); });
-  }catch(e){ console.error('Storage get', e); return null; } },
-  async set(key, value){ try{ const db = await idbPromise; return await new Promise((res, rej) => {
-    const r = db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).put(value, key);
-    r.onsuccess = () => res(true); r.onerror = () => rej(r.error); });
-  }catch(e){ console.error('Storage set', e); return false; } }
+    r.onsuccess = () => res(r.result !== undefined ? r.result : null); r.onerror = () => rej(r.error); })); },
+  set(key, getValue){ return idbTry(db => new Promise((res, rej) => {
+    const tx = db.transaction(IDB_STORE, 'readwrite'); tx.objectStore(IDB_STORE).put(getValue(), key);
+    tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error || new Error('abgebrochen')); })); }
 };
 const APP_ID = 'dart-zuhause', BACKUP_VERSION = 2;
 const K_PLAYERS = 'players', K_GAMES = 'games', K_SETTINGS = 'settings';
@@ -253,6 +293,7 @@ function defaultSettings(){
   return { inputMode:'total', askDouble:true, speak:false, keepAwake:true, lastMode:'x01', modeCfg:{}, backupDays:180, lastBackup:null, firstUse:Date.now(),
     lastCfg:{ start:501, inRule:'single', outRule:'double', legsBo:1, setsBo:1 } };
 }
+let badGames = []; // nicht lesbare Partien: werden nicht angezeigt, aber mitgespeichert
 let players = [], games = [], settings = defaultSettings();
 let currentTab = 'play', activeGameId = null, statsPeriod = 0;
 let totalBuf = '', dartMod = 1;
@@ -268,6 +309,7 @@ function uid(){ return Date.now().toString(36) + Math.random().toString(36).slic
 function dateStr(ts){ return new Date(ts).toLocaleDateString('de-CH', { day:'2-digit', month:'2-digit', year:'numeric' }); }
 function dateTimeStr(ts){ return new Date(ts).toLocaleString('de-CH', { day:'2-digit', month:'2-digit', year:'2-digit', hour:'2-digit', minute:'2-digit' }); }
 function playerById(id){ return players.find(p => p.id === id) || { id, name:'(gelöscht)', color:'#888' }; }
+function onColor(hex){ const v = [1,3,5].map(i => parseInt(String(hex).slice(i, i + 2), 16) / 255).map(x => x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2] > .3 ? '#111' : '#fff'; }
 function initials(name){ return (name || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase(); }
 function dartLabel(d){ const s = d[0], m = d[1]; if (s === 0) return '–'; if (s === 25) return m === 2 ? 'Bull' : '25'; return (m === 3 ? 'T' : m === 2 ? 'D' : '') + s; }
 function boLabel(n){ return n === 1 ? '1 Leg' : 'Best of ' + n; }
@@ -300,13 +342,47 @@ $('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeMo
 /* ===== Speichern ===== */
 let backupFile = null;
 function prepareBackupFile(){
-  const data = { app:APP_ID, version:BACKUP_VERSION, exported:new Date().toISOString(), players, games, settings };
+  const data = { app:APP_ID, version:BACKUP_VERSION, exported:new Date().toISOString(), players, games:games.concat(badGames), settings };
   const d = new Date(), name = 'dart-backup-' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '.json';
   try { backupFile = new File([JSON.stringify(data)], name, { type:'application/json' }); } catch(e){ backupFile = null; }
 }
-async function savePlayers(){ await Storage.set(K_PLAYERS, players); prepareBackupFile(); }
-async function saveGames(){ await Storage.set(K_GAMES, games); prepareBackupFile(); }
-async function saveSettings(){ await Storage.set(K_SETTINGS, settings); prepareBackupFile(); }
+/* Notkopie in localStorage, falls IndexedDB nicht schreibt. Wird beim nächsten Start eingespielt. */
+const EMERGENCY_KEY = 'dart-zuhause-notkopie';
+let storageReady = false, lastGamesOk = Date.now();
+const failedKeys = new Set();
+function writeEmergency(){
+  try { localStorage.setItem(EMERGENCY_KEY, JSON.stringify({ ts:Date.now(), players, settings, gameIds:games.map(g => g.id), games:games.filter(g => g.updated >= lastGamesOk || g.status === 'running') })); return true; }
+  catch(e){ console.warn('Notkopie', e); return false; }
+}
+function clearEmergency(){ try { localStorage.removeItem(EMERGENCY_KEY); } catch(e){} }
+function showStorageAlert(){
+  const el = $('storageAlert'); el.hidden = !failedKeys.size;
+  if (failedKeys.size) $('storageAlertText').textContent = writeEmergency()
+    ? 'Der Gerätespeicher antwortet nicht. Dein Stand ist als Notkopie gesichert. Bitte App neu laden.'
+    : 'Speichern nicht möglich. Bitte jetzt ein Backup teilen und die App danach neu starten.';
+  $('storageReload').hidden = !failedKeys.size || !hasEmergency(); measureBars();
+}
+function hasEmergency(){ try { return !!localStorage.getItem(EMERGENCY_KEY); } catch(e){ return false; } }
+async function persist(key, getValue){
+  prepareBackupFile();
+  if (!storageReady) return false;
+  if (failedKeys.size) writeEmergency(); // nicht erst auf den nächsten Fehlschlag warten
+  const started = Date.now();
+  try {
+    await Storage.set(key, getValue);
+    if (key === K_GAMES) lastGamesOk = started;
+    if (failedKeys.delete(key)){
+      for (const k of [...failedKeys]){ try { await Storage.set(k, STORE_VALUES[k]); failedKeys.delete(k); } catch(e){} }
+      showStorageAlert();
+    }
+    if (!failedKeys.size && hasEmergency()) clearEmergency();
+    return true;
+  } catch(e){ console.warn('Speichern fehlgeschlagen', key, e); failedKeys.add(key); showStorageAlert(); return false; }
+}
+const STORE_VALUES = { [K_PLAYERS]:() => players, [K_GAMES]:() => games.concat(badGames), [K_SETTINGS]:() => settings };
+function savePlayers(){ return persist(K_PLAYERS, STORE_VALUES[K_PLAYERS]); }
+function saveGames(){ return persist(K_GAMES, STORE_VALUES[K_GAMES]); }
+function saveSettings(){ return persist(K_SETTINGS, STORE_VALUES[K_SETTINGS]); }
 
 /* ===== Checkout-Rechner (algorithmisch, keine feste Tabelle) ===== */
 const DARTS = [];
@@ -345,17 +421,18 @@ function checkout(r, left, out){
 function minDarts(r, out){ const c = checkout(r, 3, out); return c ? c.length : 0; }
 
 /* ===== Spiellogik X01: Zustand wird immer aus den Aufnahmen neu berechnet ===== */
-function isDoubleChance(r, out){ return out !== 'single' && ((r >= 2 && r <= 40 && r % 2 === 0) || r === 50); }
+/* Kann der nächste Pfeil auschecken? Master-Out: auch mit Triple. Single-Out: keine Checkout-Quote. */
+function isDoubleChance(r, out){ return out !== 'single' && ((r >= 2 && r <= 40 && r % 2 === 0) || r === 50 || (out === 'master' && r >= 3 && r <= 60 && r % 3 === 0)); }
 function evalTurn(t, rem, isIn, cfg){
   const out = cfg.outRule;
   if (t.d){
-    let acc = 0, dd = 0, inNow = isIn;
+    let acc = 0, dd = out === 'single' ? null : 0, inNow = isIn;
     for (let i = 0; i < t.d.length; i++){
       const s = t.d[i][0], m = t.d[i][1], v = s * m;
       if (!inNow){ if (v > 0 && (cfg.inRule !== 'double' || m === 2)) inNow = true; else continue; }
       const r = rem - acc; if (isDoubleChance(r, out)) dd++;
       const nr = r - v;
-      if (nr < 0 || (nr === 1 && out !== 'single') || (nr === 0 && !canFinish(m, out))) return { scored:0, bust:true, fin:false, darts:i + 1, dd, inNow };
+      if (nr < 0 || (nr === 1 && out !== 'single') || (nr === 0 && !canFinish(m, out))) return { scored:0, bust:true, fin:false, darts:3, dd, inNow }; // Bust zählt immer 3 Pfeile, wie bei Gesamteingabe
       acc += v;
       if (nr === 0) return { scored:acc, bust:false, fin:true, darts:i + 1, dd, inNow };
     }
@@ -404,7 +481,7 @@ const MODES = {
   x01:{ label:'X01', group:'Spiel', rules:'Von der Startzahl genau auf 0 spielen. Je nach Einstellung muss mit einem Doppel (oder Triple bei Master-Out) beendet werden. Überwerfen = Bust, die Aufnahme zählt nicht.' },
   cricket:{ label:'Cricket', group:'Spiel', pad:'dart', defaults:{ variant:'standard', rounds:20 },
     fields:[{ k:'variant', label:'Variante', opts:[['standard','Standard'],['noscore','No Score'],['cutthroat','Cut-Throat']] }, { k:'rounds', label:'Rundenlimit', opts:[[0,'Ohne'],[15,'15'],[20,'20'],[25,'25']] }],
-    rules:'Felder 15 bis 20 und Bull. Single = 1, Doppel = 2, Triple = 3 Marks; 3 Marks schliessen ein Feld. Standard: weitere Treffer auf eigene, beim Gegner offene Felder geben Punkte; gewonnen hat, wer alles geschlossen hat und mindestens gleich viele Punkte hat. No Score: wer zuerst alles schliesst. Cut-Throat: Punkte gehen an Gegner mit offenem Feld, wenig Punkte sind gut. Beim Rundenlimit entscheiden die Punkte.',
+    rules:'Felder 15 bis 20 und Bull. Single = 1, Doppel = 2, Triple = 3 Marks; 3 Marks schliessen ein Feld. Standard: weitere Treffer auf eigene, beim Gegner offene Felder geben Punkte; gewonnen hat, wer alles geschlossen hat und mindestens gleich viele Punkte hat. No Score: wer zuerst alles schliesst. Cut-Throat: Punkte gehen an Gegner mit offenem Feld, wenig Punkte sind gut. Beim Rundenlimit entscheiden die Punkte, bei gleichen Punkten die Anzahl Marks.',
     cfgText:c => ({ standard:'Standard', noscore:'No Score', cutthroat:'Cut-Throat' })[c.variant] + (c.rounds ? ' · ' + c.rounds + ' Runden' : ''),
     maxRounds:g => Number(g.cfg.rounds) || 0,
     init(st, g){ st.marks = {}; st.mk = {}; g.players.forEach(id => { st.marks[id] = {}; CRICKET_T.forEach(t => st.marks[id][t] = 0); st.mk[id] = 0; }); },
@@ -497,7 +574,7 @@ const MODES = {
       if (Number(g.cfg.stopAtZero) && st.pts[pid] <= 0){ st.out[pid] = true; rec.note = 'ausgeschieden'; } },
     target:st => BOB[st.round - 1] === 25 ? 'Bull' : 'D' + BOB[st.round - 1],
     main:(st, id) => st.pts[id],
-    sub:(st, id) => st.out[id] ? 'ausgeschieden' : '' },
+    sub:() => '' },
   cotrain:{ label:'Checkout-Training', group:'Training', pad:'co', defaults:{ rounds:10, range:'all' },
     fields:[{ k:'rounds', label:'Versuche pro Spieler', opts:[[10,'10'],[20,'20'],[30,'30']] }, { k:'range', label:'Restwerte', opts:[['low','2–40'],['mid','41–100'],['high','101–170'],['all','2–170']] }],
     rules:'Die App zeigt einen zufälligen Rest (Double-Out). Mit 3 Pfeilen auschecken und das Ergebnis eintragen. Gezählt werden die geschafften Checkouts.',
@@ -523,7 +600,8 @@ const MODE_ORDER = ['x01','cricket','atc','killer','shanghai','halveit','countup
 function modeOf(g){ return MODES[g.mode] ? g.mode : 'x01'; }
 function gameLabel(g){ const m = modeOf(g); return m === 'x01' ? cfgLabel(g.cfg) : MODES[m].label + (MODES[m].cfgText ? ' · ' + MODES[m].cfgText(g.cfg) : ''); }
 function scoreOf(E, st, id, g){ return E.score ? E.score(st, id, g) : st.pts[id]; }
-function finishByScore(st, g, E){ st.done = true; let best = null; g.players.forEach(id => { const s = scoreOf(E, st, id, g); if (best == null || s > best.s) best = { id, s }; }); st.winner = best ? best.id : null; }
+/* Gleichstand an der Spitze: kein Sieger (winner null). */
+function finishByScore(st, g, E){ st.done = true; const sc = g.players.map(id => scoreOf(E, st, id, g)), mx = Math.max(...sc), top = g.players.filter((id, i) => sc[i] === mx); st.winner = top.length === 1 ? top[0] : null; }
 function advance(st, g, E){
   const ids = g.players, n = ids.length, out = id => E.isOut ? E.isOut(st, id) : false;
   if (ids.every(out)){ finishByScore(st, g, E); return; }
@@ -560,6 +638,12 @@ function ranking(g, st){
   const E = MODES[g.mode];
   return g.players.slice().sort((a, b) => (b === st.winner) - (a === st.winner) || scoreOf(E, st, b, g) - scoreOf(E, st, a, g));
 }
+/* Gleicher Rang bei gleichem Ergebnis */
+function placeOf(g, st, order, i){
+  const E = MODES[modeOf(g)], key = id => modeOf(g) === 'x01' ? [st.setWins[id], st.legWins[id], st.rem[id]].join() : (id === st.winner) + '|' + scoreOf(E, st, id, g);
+  while (i > 0 && key(order[i]) === key(order[i - 1])) i--;
+  return i + 1;
+}
 function newCoTarget(range){
   const lim = { low:[2,40], mid:[41,100], high:[101,170], all:[2,170] }[range] || [2,170];
   const c = []; for (let r = lim[0]; r <= lim[1]; r++) if (minDarts(r, 'double')) c.push(r);
@@ -568,7 +652,10 @@ function newCoTarget(range){
 
 /* ===== Statistik ===== */
 function isGuest(id){ const p = players.find(x => x.id === id); return !!(p && p.guest); }
-function emptyAgg(){ return { pts:0, darts:0, f9p:0, f9d:0, dd:0, ddFin:0, fin:0, hiCo:0, c180:0, c140:0, c100:0, c60:0, bestLeg:null, legsWon:0, legDartsSum:0, games:0, wins:0, trend:[] }; }
+function emptyAgg(){ return { pts:0, darts:0, f9p:0, f9d:0, dd:0, ddFin:0, fin:0, hiCo:0, c180:0, c140:0, c100:0, c60:0, legs:{}, legsWon:0, games:0, multi:0, wins:0, trend:[] }; }
+/* Legs nur innerhalb gleicher Startpunkte und Regeln vergleichen */
+function legKey(c){ return c.start + (c.inRule === 'double' ? ' Double-In' : '') + (c.outRule !== 'double' ? ' ' + outLabel(c.outRule) : ''); }
+function legKeys(legs){ return Object.keys(legs).sort((x, y) => (y === '501') - (x === '501') || legs[y].n - legs[x].n); }
 function collectStats(sinceTs){
   const agg = {}; const A = id => agg[id] || (agg[id] = emptyAgg());
   games.slice().sort((a, b) => a.created - b.created).forEach(g => {
@@ -580,10 +667,10 @@ function collectStats(sinceTs){
       if (rec.first9){ a.f9p += rec.scored; a.f9d += rec.darts; }
       if (!rec.bust){ const s = rec.scored; if (s === 180) a.c180++; else if (s >= 140) a.c140++; else if (s >= 100) a.c100++; else if (s >= 60) a.c60++; }
       if (rec.dd != null){ a.dd += rec.dd; if (rec.fin) a.ddFin++; }
-      if (rec.fin){ a.fin++; a.legsWon++; a.legDartsSum += rec.legDarts; a.hiCo = Math.max(a.hiCo, rec.start);
-        if (a.bestLeg == null || rec.legDarts < a.bestLeg) a.bestLeg = rec.legDarts; }
+      if (rec.fin){ a.fin++; a.legsWon++; a.hiCo = Math.max(a.hiCo, rec.start);
+        const k = legKey(g.cfg), L = a.legs[k] || (a.legs[k] = { n:0, sum:0, best:Infinity }); L.n++; L.sum += rec.legDarts; L.best = Math.min(L.best, rec.legDarts); }
     });
-    if (g.status === 'done') g.players.forEach(id => { const a = A(id); a.games++; if (g.winner === id) a.wins++; });
+    if (g.status === 'done') g.players.forEach(id => { const a = A(id); a.games++; if (g.players.length > 1){ a.multi++; if (g.winner === id) a.wins++; } });
     Object.keys(per).forEach(id => { if (per[id].darts) A(id).trend.push({ ts:g.created, avg:per[id].pts / per[id].darts * 3 }); });
   });
   return agg;
@@ -619,7 +706,7 @@ const HEAT_MODES = ['x01','cricket','halveit','countup'];
 function collectDarts(pid, sinceTs){
   const c = {}; let n = 0;
   games.forEach(g => {
-    if (g.created < sinceTs || !HEAT_MODES.includes(modeOf(g))) return;
+    if (g.created < sinceTs || !HEAT_MODES.includes(modeOf(g)) || g.shortPad) return;
     const st = replayAny(g);
     st.turns.forEach(r => { if (r.p !== pid || !r.raw.d || r.pending) return; r.raw.d.forEach(d => { const k = d[0] + '-' + (d[0] === 0 ? 1 : d[1]); c[k] = (c[k] || 0) + 1; n++; }); });
   });
@@ -700,8 +787,8 @@ function renderPlay(){
 }
 function gameRow(g){
   const w = g.winner ? playerById(g.winner) : null;
-  return '<button class="li" data-act="gameDetail" data-id="' + g.id + '"><div class="dot" style="background:' + (w ? esc(w.color) : '#888') + '">' + (w ? esc(initials(w.name)) : '–') + '</div><div class="grow"><div class="t">' +
-    g.players.map(id => esc(playerById(id).name)).join(' · ') + '</div><div class="muted small">' + dateTimeStr(g.created) + ' · ' + esc(gameLabel(g)) + (g.status === 'aborted' ? ' · abgebrochen' : '') + '</div></div><span class="muted">›</span></button>';
+  return '<button class="li" data-act="gameDetail" data-id="' + g.id + '"><div class="dot" style="background:' + (w ? esc(w.color) + ';color:' + onColor(w.color) : '#888') + '">' + (w ? esc(initials(w.name)) : '–') + '</div><div class="grow"><div class="t">' +
+    g.players.map(id => esc(playerById(id).name)).join(' · ') + '</div><div class="muted small">' + dateTimeStr(g.created) + ' · ' + esc(gameLabel(g)) + (g.status === 'aborted' ? ' · abgebrochen' : g.status === 'done' && !g.winner ? ' · unentschieden' : '') + '</div></div><span class="muted">›</span></button>';
 }
 
 /* ===== Ansicht: Spieler ===== */
@@ -710,7 +797,7 @@ function renderPlayers(){
   const act = players.filter(p => !p.archived && !p.guest), arc = players.filter(p => p.archived && !p.guest);
   let h = '<button class="btn" data-act="addPlayer">＋ Spieler hinzufügen</button>';
   const row = p => { const a = agg[p.id], other = recs.filter(r => r.pid === p.id).length;
-    return '<button class="li" data-act="playerStats" data-id="' + p.id + '"><div class="dot" style="background:' + esc(p.color) + '">' + esc(initials(p.name)) + '</div><div class="grow"><div class="t">' + esc(p.name) + '</div><div class="muted small">' +
+    return '<button class="li" data-act="playerStats" data-id="' + p.id + '"><div class="dot" style="background:' + esc(p.color) + ';color:' + onColor(p.color) + '">' + esc(initials(p.name)) + '</div><div class="grow"><div class="t">' + esc(p.name) + '</div><div class="muted small">' +
     (a || other ? 'X01-Average ' + num(avgOf(a), 1) + ' · ' + ((a ? a.games : 0) + other) + ' Spiele' : 'Noch keine Spiele') + '</div></div><span class="muted">›</span></button>'; };
   if (act.length) h += '<div class="sectitle">Aktiv</div><div class="list">' + act.map(row).join('') + '</div>';
   else h += '<div class="empty">Noch keine Spieler.</div>';
@@ -734,11 +821,13 @@ function renderColors(){ $('playerColors').innerHTML = COLORS.map(c => '<button 
 /* ===== Spieler-Statistik ===== */
 function statTiles(a){
   const t = (v, l) => '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>';
+  const k = a && legKeys(a.legs)[0], rest = a ? legKeys(a.legs).slice(1) : [];
   return '<div class="tiles">' +
     t(num(avgOf(a), 1), '3-Dart-Average') + t(a && a.f9d ? num(a.f9p / a.f9d * 3, 1) : '–', 'First-9-Average') + t(a ? pct(a.ddFin, a.dd) : '–', 'Checkout-Quote') +
-    t(a && a.hiCo ? a.hiCo : '–', 'Höchstes Finish') + t(a && a.bestLeg ? a.bestLeg : '–', 'Bestes Leg (Pfeile)') + t(a && a.legsWon ? num(a.legDartsSum / a.legsWon, 1) : '–', 'Pfeile pro Leg') +
+    t(a && a.hiCo ? a.hiCo : '–', 'Höchstes Finish') + t(k ? a.legs[k].best : '–', 'Bestes Leg' + (k ? ' ' + k : '') + ' (Pfeile)') + t(k ? num(a.legs[k].sum / a.legs[k].n, 1) : '–', 'Pfeile pro Leg' + (k ? ' ' + k : '')) +
     t(a ? a.c180 : 0, '180') + t(a ? a.c140 : 0, '140+') + t(a ? a.c100 : 0, '100+') +
-    t(a ? a.c60 : 0, '60+') + t(a ? a.games : 0, 'Spiele') + t(a ? pct(a.wins, a.games) : '–', 'Siegquote') + '</div>';
+    t(a ? a.c60 : 0, '60+') + t(a ? a.games : 0, 'Spiele') + t(a ? pct(a.wins, a.multi) : '–', 'Siegquote') + '</div>' +
+    (rest.length ? '<div class="card" style="padding:6px 10px;overflow-x:auto"><table class="tbl"><tr><th>Gewonnene Legs</th><th>Anzahl</th><th>Bestes</th><th>Ø Pfeile</th></tr>' + [k].concat(rest).map(x => '<tr><td>' + esc(x) + '</td><td>' + a.legs[x].n + '</td><td>' + a.legs[x].best + '</td><td>' + num(a.legs[x].sum / a.legs[x].n, 1) + '</td></tr>').join('') + '</table></div>' : '');
 }
 function trendChart(tr){
   if (!tr || tr.length < 2) return '<div class="muted small">Verlauf erscheint ab 2 Spielen.</div>';
@@ -781,7 +870,7 @@ function renderPlayerStats(){
   $('psBody').innerHTML = periodChips() + '<div class="sectitle">X01</div>' + statTiles(a) + '<div class="sectitle">Average-Verlauf (letzte 20 Spiele)</div><div class="card">' + trendChart(a && a.trend) + '</div>' +
     (recs.length ? '<div class="sectitle">Weitere Modi</div>' + modeTable(recs, [p.id]) : '') + heat +
     (myGames.length ? '<div class="sectitle">Letzte Partien</div><div class="list">' + myGames.map(gameRow).join('') + '</div>' : '') +
-    '<p class="muted small">Checkout-Quote = Finishes ÷ Pfeile aufs Doppel. Bei Eingabe als Gesamtpunkte zählen nur Aufnahmen, bei denen die Pfeile aufs Doppel erfasst wurden. Siegquote der weiteren Modi ohne Solo-Spiele.</p>';
+    '<p class="muted small">Checkout-Quote = Finishes ÷ Pfeile aufs Doppel. Bei Eingabe als Gesamtpunkte zählen nur Aufnahmen, bei denen die Pfeile aufs Doppel erfasst wurden, Single-Out zählt nicht. Siegquote ohne Solo-Spiele. Ein Bust zählt 3 Pfeile.</p>';
 }
 
 /* ===== Ansicht: Statistik ===== */
@@ -797,11 +886,13 @@ function renderStats(){
     if (!rows.length) h += '<div class="empty">Noch keine X01-Daten in diesem Zeitraum.</div>';
     else {
       h += '<div class="sectitle">Rangliste X01</div><div class="card" style="padding:6px 10px;overflow-x:auto"><table class="tbl"><tr><th>Spieler</th><th>Avg</th><th>Spiele</th><th>Siege</th><th>CO %</th><th>180</th></tr>' +
-        rows.map(r => '<tr data-act="playerStats" data-id="' + r.p.id + '"><td>' + esc(r.p.name) + '</td><td><b>' + num(avgOf(r.a), 1) + '</b></td><td>' + r.a.games + '</td><td>' + pct(r.a.wins, r.a.games) + '</td><td>' + pct(r.a.ddFin, r.a.dd) + '</td><td>' + r.a.c180 + '</td></tr>').join('') + '</table></div>';
+        rows.map(r => '<tr data-act="playerStats" data-id="' + r.p.id + '"><td>' + esc(r.p.name) + '</td><td><b>' + num(avgOf(r.a), 1) + '</b></td><td>' + r.a.games + '</td><td>' + pct(r.a.wins, r.a.multi) + '</td><td>' + pct(r.a.ddFin, r.a.dd) + '</td><td>' + r.a.c180 + '</td></tr>').join('') + '</table></div>';
       const rec = (label, fn, fmt) => { let best = null; rows.forEach(r => { const v = fn(r.a); if (v != null && v !== 0 && (best == null || fmt.better(v, best.v))) best = { v, p:r.p }; });
         return '<div class="li"><div class="grow"><div class="t">' + label + '</div><div class="muted small">' + (best ? esc(best.p.name) : '–') + '</div></div><b>' + (best ? fmt.show(best.v) : '–') + '</b></div>'; };
       const hi = { better:(x, y) => x > y, show:v => num(v) }, lo = { better:(x, y) => x < y, show:v => num(v) + ' Pfeile' };
-      h += '<div class="sectitle">Rekorde</div><div class="list">' + rec('Höchstes Finish', a => a.hiCo, hi) + rec('Bestes Leg', a => a.bestLeg, lo) +
+      const allLegs = {}; rows.forEach(r => Object.keys(r.a.legs).forEach(k => { (allLegs[k] = allLegs[k] || { n:0 }).n += r.a.legs[k].n; }));
+      const legRec = legKeys(allLegs).slice(0, 5);
+      h += '<div class="sectitle">Rekorde</div><div class="list">' + rec('Höchstes Finish', a => a.hiCo, hi) + legRec.map(k => rec('Bestes Leg ' + esc(k), a => a.legs[k] && a.legs[k].best, lo)).join('') +
         rec('Meiste 180', a => a.c180, hi) + rec('Bester Average', a => avgOf(a), { better:(x, y) => x > y, show:v => num(v, 1) }) + '</div>';
     }
   } else {
@@ -835,7 +926,7 @@ function openGameDetail(id){
   const st = replayAny(g), x01 = modeOf(g) === 'x01';
   $('gdTitle').textContent = dateTimeStr(g.created);
   let h = '<div class="card"><div><b>' + esc(gameLabel(g)) + '</b></div><div class="muted small">' +
-    (g.winner ? 'Sieger: ' + esc(playerById(g.winner).name) : g.status === 'aborted' ? 'Abgebrochen' : 'Läuft') + '</div></div>';
+    (g.winner ? 'Sieger: ' + esc(playerById(g.winner).name) : g.status === 'done' ? 'Unentschieden' : g.status === 'aborted' ? 'Abgebrochen' : 'Läuft') + '</div></div>';
   if (x01){
     const legs = {};
     st.turns.forEach(r => (legs[r.leg] = legs[r.leg] || []).push(r));
@@ -846,7 +937,7 @@ function openGameDetail(id){
     });
   } else {
     const E = MODES[g.mode];
-    h += '<div class="sectitle">Ergebnis</div><div class="list">' + ranking(g, st).map((id, i) => '<div class="li"><span class="num" style="width:26px">' + (i + 1) + '.</span><div class="grow t">' + esc(playerById(id).name) + '</div><b>' + esc(E.main(st, id, g)) + '</b></div>').join('') + '</div>';
+    h += '<div class="sectitle">Ergebnis</div><div class="list">' + ranking(g, st).map((id, i, all) => '<div class="li"><span class="num" style="width:26px">' + placeOf(g, st, all, i) + '.</span><div class="grow t">' + esc(playerById(id).name) + '</div><b>' + esc(E.main(st, id, g)) + '</b></div>').join('') + '</div>';
     h += '<div class="sectitle">Aufnahmen</div><div class="card" style="padding:6px 10px;overflow-x:auto"><table class="tbl"><tr><th>Runde</th><th>Spieler</th><th>Würfe</th><th>Notiz</th></tr>' +
       st.turns.map(r => '<tr class="legrow"><td>' + r.round + '</td><td>' + esc(playerById(r.p).name) + '</td><td>' + (r.raw.d ? r.raw.d.map(dartLabel).join(' ') : r.raw.t != null && g.mode === 'countup' ? r.raw.t : '') + '</td><td>' + esc(r.note || '') + '</td></tr>').join('') + '</table></div>';
   }
@@ -905,7 +996,7 @@ function doCsv(){
   const g2 = [['Datum','Partie','Spieler','Set','Leg','Rest vorher','Punkte','Pfeile','Bust','Finish','Pfeile aufs Doppel','Würfe']];
   games.slice().sort((a, b) => a.created - b.created).forEach(g => {
     const st = replayAny(g), d = dateTimeStr(g.created), m = modeOf(g);
-    ranking(g, st).forEach((id, i) => g1.push([d, MODES[m].label, gameLabel(g), playerById(id).name, i + 1, m === 'x01' ? 'Legs ' + st.legWins[id] + (g.cfg.setsBo > 1 ? ' / Sets ' + st.setWins[id] : '') : MODES[m].main(st, id, g), g.winner ? playerById(g.winner).name : '', g.status]));
+    ranking(g, st).forEach((id, i, all) => g1.push([d, MODES[m].label, gameLabel(g), playerById(id).name, placeOf(g, st, all, i), m === 'x01' ? 'Legs ' + st.legWins[id] + (g.cfg.setsBo > 1 ? ' / Sets ' + st.setWins[id] : '') : MODES[m].main(st, id, g), g.winner ? playerById(g.winner).name : '', g.status]));
     if (m === 'x01') st.turns.forEach(r => g2.push([d, g.id, playerById(r.p).name, r.set, r.legNo, r.start, r.scored, r.darts, r.bust ? 'ja' : '', r.fin ? 'ja' : '', r.dd == null ? '' : r.dd, r.raw.d ? r.raw.d.map(dartLabel).join(' ') : '']));
   });
   const files = [csvFile('dart-partien.csv', g1), csvFile('dart-x01-aufnahmen.csv', g2)];
@@ -919,16 +1010,16 @@ $('importFile').addEventListener('change', e => {
     let data; try { data = JSON.parse(reader.result); } catch(err){ ask('Import fehlgeschlagen', 'Die Datei ist kein gültiges JSON.', [{ label:'OK', cls:'pri' }]); return; }
     if (!data || data.app !== APP_ID || !Array.isArray(data.players) || !Array.isArray(data.games)){ ask('Import fehlgeschlagen', 'Das ist kein Backup dieser Dart-App.', [{ label:'OK', cls:'pri' }]); return; }
     if ((data.version || 0) > BACKUP_VERSION){ ask('Import fehlgeschlagen', 'Das Backup stammt aus einer neueren App-Version. Bitte App aktualisieren.', [{ label:'OK', cls:'pri' }]); return; }
-    const okP = data.players.filter(p => p && p.id && p.name), okG = data.games.filter(g => g && g.id && g.cfg && Array.isArray(g.players) && Array.isArray(g.turns) && (!g.mode || MODES[g.mode]));
+    const okP = data.players.filter(p => p && ID_RE.test(p.id) && p.name), okG = data.games.filter(validGame);
     const skipped = (data.players.length - okP.length) + (data.games.length - okG.length);
     const go = await ask('Backup wiederherstellen?', okP.length + ' Spieler und ' + okG.length + ' Partien' + (skipped ? ' (' + skipped + ' fehlerhafte Einträge übersprungen)' : '') + '. Die aktuellen Daten auf diesem Gerät werden ersetzt.', [{ label:'Ersetzen', cls:'dan', value:true }, { label:'Abbrechen', value:false }]);
     if (!go) return;
     players = okP.map(p => Object.assign({ color:COLORS[0], archived:false, created:Date.now() }, p));
-    games = okG.map(normGame);
+    games = okG.map(x => fixWinner(normGame(x))); badGames = []; lastGamesOk = 0;
     const keepBackup = settings.lastBackup;
     settings = Object.assign(defaultSettings(), data.settings || {}); settings.lastBackup = keepBackup || settings.lastBackup;
-    await savePlayers(); await saveGames(); await saveSettings();
-    toast('Wiederhergestellt'); showTab('settings');
+    const ok = [await savePlayers(), await saveGames(), await saveSettings()].every(Boolean);
+    toast(ok ? 'Wiederhergestellt' : 'Nicht gespeichert'); showTab('settings');
   };
   reader.readAsText(file);
 });
@@ -960,14 +1051,14 @@ const INFO = {
   'x01.legs':'Ein Leg ist ein Durchgang von der Startzahl bis 0.\n\n1: Ein Leg entscheidet.\nBO3, BO5 …: «Best of» – wer zuerst die Mehrheit gewinnt (bei BO5 also 3 Legs), gewinnt das Set bzw. das Spiel.\nDer Anwurf wechselt mit jedem Leg.',
   'x01.sets':'Mehrere Legs bilden ein Set.\n\nOhne Sets: Es zählen nur die Legs.\nBO3, BO5 …: Wer zuerst die Mehrheit der Sets gewinnt, gewinnt das Spiel. Pro Set gilt die Einstellung «Legs pro Set».',
   'cricket.variant':'Standard: Wer ein Feld geschlossen hat, bekommt für weitere Treffer darauf Punkte, solange ein Gegner es noch offen hat. Sieg: alles geschlossen und mindestens gleich viele Punkte.\n\nNo Score: Keine Punkte. Wer zuerst alle Felder schliesst, gewinnt.\n\nCut-Throat: Weitere Treffer geben den Gegnern Punkte, die das Feld noch offen haben. Wenige Punkte sind gut. Sieg: alles geschlossen und am wenigsten Punkte.',
-  'cricket.rounds':'Maximale Anzahl Runden. Ist sie erreicht, entscheiden die Punkte (bei No Score die geschlossenen Felder).\n\nOhne: Es wird gespielt, bis jemand gewinnt.',
+  'cricket.rounds':'Maximale Anzahl Runden. Ist sie erreicht, entscheiden die Punkte (bei No Score die geschlossenen Felder), bei Gleichstand die Anzahl Marks.\n\nOhne: Es wird gespielt, bis jemand gewinnt.',
   'atc.variant':'Welcher Treffer auf die aktuelle Zahl zählt.\n\nJedes Segment: Single, Doppel oder Triple.\nNur Doppel: nur der äussere Ring.\nNur Triple: nur der innere Ring.\nBeim Bull zählt bei «Nur Doppel» und «Nur Triple» das Bull (50).',
   'killer.lives':'So viele Leben hat jeder Spieler. Mit mehr Leben dauert das Spiel länger.',
   'shanghai.rounds':'7: Zahlen 1 bis 7, kurzes Spiel.\n20: Zahlen 1 bis 20, volle Runde.\n\nRunde 1 zählt nur die 1, Runde 2 nur die 2 usw.',
   'countup.rounds':'Anzahl Aufnahmen pro Spieler. Danach gewinnt die höchste Punktzahl.',
   'bobs27.stopAtZero':'Was passiert, wenn die Punkte auf 0 oder darunter fallen.\n\nAusgeschieden: Der Spieler ist raus (Originalregel).\nWeiterspielen: Es geht bis D20 und Bull weiter, auch mit Minuspunkten.',
   'cotrain.rounds':'So viele Restwerte bekommt jeder Spieler.',
-  'cotrain.range':'Aus welchem Bereich die zufälligen Restwerte kommen.\n\n2–40: direkte Doppel.\n41–100: zwei Pfeile (Setup und Doppel).\n101–170: drei Pfeile, für Fortgeschrittene.\n2–170: alles gemischt.',
+  'cotrain.range':'Aus welchem Bereich die zufälligen Restwerte kommen.\n\n2–40: ein bis zwei Pfeile.\n41–100: meist zwei Pfeile (Setup und Doppel).\n101–170: drei Pfeile, für Fortgeschrittene.\n2–170: alles gemischt.',
   'g121.rounds':'So viele Versuche à 9 Pfeile hat jeder Spieler.',
   'players':'Antippen wählt einen Spieler aus bzw. ab. Die Zahl zeigt die Wurfreihenfolge, mit ↑ rückt ein Spieler nach vorne.\n\n«Reihenfolge zufällig» lost die Reihenfolge aus.\n«Gast hinzufügen» nimmt jemanden ohne eigenes Profil mit. Gäste erscheinen nicht in Spielerliste und Ranglisten.'
 };
@@ -998,9 +1089,9 @@ function renderNewGame(){
     (i > 0 ? '<button class="mv" data-act="ngUp" data-id="' + p.id + '" aria-label="nach oben">↑</button>' : '') + '</div>'; });
   rest.forEach(p => { h += '<div class="selp"><span class="num off">＋</span><button class="grow" style="text-align:left" data-act="ngToggle" data-id="' + p.id + '">' + esc(p.name) + '</button></div>'; });
   h += '<div class="selp"><span class="num off">＋</span><button class="grow" style="text-align:left" data-act="ngGuest">Gast hinzufügen <span class="muted small">(ohne Profil, nicht in Ranglisten)</span></button></div>';
-  h += '</div>' + (ng.order.length > 1 ? '<button class="btn sec" data-act="ngShuffle">🎲 Reihenfolge zufällig</button>' : '') + '</div>' +
-    '<button class="btn" data-act="ngStartGame"' + (ng.order.length >= (E.minPlayers || 1) ? '' : ' style="opacity:.5"') + '>Spiel starten</button>';
+  h += '</div>' + (ng.order.length > 1 ? '<button class="btn sec" data-act="ngShuffle">🎲 Reihenfolge zufällig</button>' : '') + '</div>';
   $('newGameBody').innerHTML = h;
+  $('btnStartGame').style.opacity = ng.order.length >= (E.minPlayers || 1) ? '' : '.5';
 }
 async function startGameFromNg(){
   const E = MODES[ng.mode];
@@ -1048,8 +1139,9 @@ function previewRem(g, st){
   const r = evalTurn({ d:g.pending }, st.rem[pid], st.isIn[pid], g.cfg);
   return { rem:st.rem[pid] - r.scored, isIn:r.inNow };
 }
+function endText(g, st){ return g.players.length === 1 ? 'Spiel beendet' : st.winner ? '🏆 ' + playerById(st.winner).name + ' gewinnt!' : 'Unentschieden'; }
 function doneCard(g, st){
-  return '<div class="card" style="margin-top:12px;text-align:center"><b>🏆 ' + (st.winner ? esc(playerById(st.winner).name) + ' gewinnt' : 'Spiel beendet') + '</b><div class="muted small">Mit ↶ lässt sich der letzte Wurf zurücknehmen.</div><button class="btn" style="margin-top:10px" data-act="rematch">Revanche</button><button class="btn sec" data-act="gameExit">Zur Übersicht</button></div>';
+  return '<div class="card" style="margin-top:12px;text-align:center"><b>' + esc(endText(g, st)) + '</b></div>';
 }
 function renderGame(){
   const g = curGame(); if (!g) return;
@@ -1059,7 +1151,7 @@ function renderGame(){
   $('topTitle').textContent = cfg.start + ' · ' + (cfg.setsBo > 1 ? 'Set ' + st.setNo + ' · ' : '') + 'Leg ' + st.legNo;
   const curPid = st.done ? null : g.players[st.cur];
   const gameAvg = {}; st.turns.forEach(r => { const a = gameAvg[r.p] || (gameAvg[r.p] = { p:0, d:0 }); a.p += r.scored; a.d += r.darts; });
-  let h = '<div class="pcards">';
+  let h = '<div class="pcards n' + g.players.length + (cfg.start > 999 ? ' wide' : '') + '">';
   g.players.forEach(pid => {
     const p = playerById(pid), on = pid === curPid;
     const pr = on ? previewRem(g, st) : { rem:st.rem[pid], isIn:st.isIn[pid] };
@@ -1092,7 +1184,7 @@ function renderGenGame(g){
       (g.cfg.variant !== 'noscore' ? '<tr><td class="t">Pkt.</td>' + g.players.map(id => '<td class="' + (id === curPid ? 'on' : '') + '">' + st.pts[id] + '</td>').join('') + '</tr>' : '') +
       '<tr><td class="t small">MPR</td>' + g.players.map(id => '<td class="small' + (id === curPid ? ' on' : '') + '">' + (st.darts[id] ? num(st.mk[id] / st.darts[id] * 3, 2) : '–') + '</td>').join('') + '</tr></table></div>';
   } else {
-    h += '<div class="pcards">';
+    h += '<div class="pcards n' + g.players.length + '">';
     g.players.forEach(pid => {
       const p = playerById(pid), on = pid === curPid, out = E.isOut && E.isOut(st, pid);
       let tg = '';
@@ -1103,7 +1195,7 @@ function renderGenGame(g){
       }
       const lt = st.lastTurn[pid];
       h += '<div class="pcard' + (on ? ' on' : '') + '" id="pc-' + pid + '"' + (out ? ' style="opacity:.5"' : '') + '><div class="nm"><i style="background:' + esc(p.color) + '"></i>' + esc(p.name) + '</div>' +
-        '<div class="rem"' + (g.mode === 'killer' ? ' style="font-size:30px;color:var(--red)"' : '') + '>' + esc(E.main(st, pid, g)) + '</div><div class="co">' + esc(tg) + '</div>' +
+        '<div class="rem"' + (g.mode === 'killer' ? ' style="font-size:' + (st.lives[pid] > 3 ? 24 : 30) + 'px;color:var(--red)"' : '') + '>' + esc(E.main(st, pid, g)) + '</div><div class="co">' + esc(tg) + '</div>' +
         '<div class="meta">' + esc([E.sub ? E.sub(st, pid, g) : '', lt && lt.note ? lt.note : ''].filter(Boolean).join(' · ')) + '</div></div>';
     });
     h += '</div>';
@@ -1114,6 +1206,11 @@ function renderGenGame(g){
   const el = curPid && $('pc-' + curPid); if (el && g.players.length > 4) el.scrollIntoView({ block:'nearest' });
 }
 function slotsHtml(g){ return '<div class="slots">' + [0,1,2].map(i => { const d = g.pending[i]; return '<div class="slot' + (d ? ' f' : '') + '">' + (d ? dartLabel(d) : '') + '</div>'; }).join('') + '</div>'; }
+const DONE_PAD = '<div class="donebtns"><button data-act="undo" aria-label="Letzten Wurf zurücknehmen">↶ Zurück</button><button data-act="gameExit">Übersicht</button><button class="ok" data-act="rematch">Revanche</button></div>';
+/* Cricket braucht nur 15–20 und Bull: kleineres Tastenfeld, damit die Tafel auch auf kleinen iPhones sichtbar bleibt */
+function cricketKeysHtml(){
+  return dartKeysHtml().split('<div class="keys k5">')[0] + '<div class="keys k6">' + [20,19,18,17,16,15].map(n => '<button data-act="dart" data-s="' + n + '">' + n + '</button>').join('') + '</div>';
+}
 function dartKeysHtml(){
   let h = '<div class="keys k5" style="margin-bottom:6px"><button class="mod' + (dartMod === 2 ? ' on' : '') + '" data-act="mod" data-v="2">Double</button><button class="mod t' + (dartMod === 3 ? ' on' : '') + '" data-act="mod" data-v="3">Triple</button>' +
     '<button data-act="dart" data-s="25" data-m="1">25</button><button data-act="dart" data-s="25" data-m="2">Bull</button><button data-act="dart" data-s="0" data-m="1">Miss</button></div>';
@@ -1126,6 +1223,7 @@ function totalKeysHtml(){
 }
 function segHtml(mode){ return '<div class="seg"><button data-act="inputMode" data-mode="total" class="' + (mode === 'total' ? 'on' : '') + '">Gesamt</button><button data-act="inputMode" data-mode="dart" class="' + (mode === 'dart' ? 'on' : '') + '">Pro Pfeil</button></div>'; }
 function renderPad(g, st){
+  if (st && st.done){ $('pad').innerHTML = DONE_PAD; measureBars(); return; }
   const mode = g.inputMode || 'total';
   let h = '<div class="padhead">' + segHtml(mode);
   if (mode === 'total'){
@@ -1133,18 +1231,18 @@ function renderPad(g, st){
     h += totalKeysHtml().replace('</div><div class="keys', '<button data-act="quickRest">Rest</button></div><div class="keys');
   } else h += slotsHtml(g) + '<button class="undo" data-act="undo">↶</button></div>' + dartKeysHtml();
   $('pad').innerHTML = h;
-  if (st && st.done) $('pad').querySelectorAll('button:not([data-act="undo"])').forEach(b => b.disabled = true);
   measureBars();
 }
 function renderGenPad(g, st){
-  const E = MODES[g.mode], pid = st.done ? null : g.players[st.cur];
+  if (st.done){ $('pad').innerHTML = DONE_PAD; measureBars(); return; }
+  const E = MODES[g.mode], pid = g.players[st.cur];
   let h = '';
   const head = inner => '<div class="padhead">' + inner + '<button class="undo" data-act="undo">↶</button></div>';
   if (E.pad === 'x01like'){
     const mode = g.inputMode || 'total';
     h = mode === 'total' ? head(segHtml(mode) + '<div class="disp">' + (totalBuf || '<span class="muted">0</span>') + '</div>') + totalKeysHtml() : head(segHtml(mode) + slotsHtml(g)) + dartKeysHtml();
   } else if (E.pad === 'dart'){
-    h = head(slotsHtml(g)) + dartKeysHtml();
+    h = head(slotsHtml(g)) + (g.mode === 'cricket' ? cricketKeysHtml() : dartKeysHtml());
   } else if (E.pad === 'hitmiss'){
     const hd = pid ? E.hitDart(st, g, pid) : [0, 1];
     h = head(slotsHtml(g)) + '<div class="bigbtns"><button class="ok" data-act="dart" data-s="' + hd[0] + '" data-m="' + hd[1] + '">Treffer ' + dartLabel(hd) + '</button><button class="no" data-act="dart" data-s="0" data-m="1">Daneben</button></div>';
@@ -1160,7 +1258,6 @@ function renderGenPad(g, st){
     h = head('<div class="disp" style="font-size:20px">' + (pid ? 'Checke ' + st.target[pid] : '') + '</div>') + '<div class="bigbtns"><button class="ok" data-act="res" data-v="3">In der 1. Aufnahme</button><button class="ok" data-act="res" data-v="6">In der 2. Aufnahme</button><button class="ok" data-act="res" data-v="9">In der 3. Aufnahme</button><button class="no" data-act="res" data-v="0">Nicht geschafft</button></div>';
   }
   $('pad').innerHTML = h;
-  if (st.done) $('pad').querySelectorAll('button:not([data-act="undo"])').forEach(b => b.disabled = true);
   measureBars();
 }
 function updateTotalDisplay(){ const d = $('pad').querySelector('.disp'); if (d) d.innerHTML = totalBuf || '<span class="muted">0</span>'; }
@@ -1180,7 +1277,9 @@ async function submitTotal(){
     if (fd == null) return;
     turn.fd = fd;
     if (settings.askDouble && out !== 'single'){
-      const dd = await ask('Pfeile aufs Doppel', 'Wie viele Pfeile gingen aufs Doppel (inkl. Treffer)?', [1,2,3].filter(x => x <= fd).map(x => ({ label:String(x), value:x })), 'grid3');
+      // Vor dem ersten Pfeil aufs Doppel braucht es mindestens md - 1 Pfeile
+      const ddOpts = [1,2,3].filter(x => x <= fd - md + 1);
+      const dd = ddOpts.length === 1 ? 1 : await ask('Pfeile aufs Doppel', 'Wie viele Pfeile gingen aufs Doppel (inkl. Treffer)?', ddOpts.map(x => ({ label:String(x), value:x })), 'grid3');
       if (dd == null) return; turn.dd = dd;
     }
   } else if (settings.askDouble && out !== 'single' && rem <= 50 && st.isIn[pid]){
@@ -1194,7 +1293,7 @@ function commitTurn(g, turn){
   const st = replay(g), rec = st.turns[st.turns.length - 1];
   if (st.done){ g.status = 'done'; g.winner = st.winner; g.ended = Date.now(); }
   saveGames(); renderGame();
-  if (st.done){ toast('🏆 ' + playerById(st.winner).name + ' gewinnt!'); say('Game shot'); }
+  if (st.done){ toast(endText(g, st)); say('Game shot'); }
   else if (rec && rec.fin){ toast('Leg ' + playerById(rec.p).name + ' (' + rec.legDarts + ' Pfeile)'); say('Game shot'); }
   else if (rec && rec.bust){ toast('Bust'); say('Bust'); }
   else if (rec){ if (rec.scored === 180) toast('🎯 180!'); say(rec.scored === 0 ? 'Kein Punkt' : rec.scored); }
@@ -1205,7 +1304,7 @@ function commitGen(g, turn){
   const st = replayGen(g), rec = st.turns[st.turns.length - 1];
   if (st.done){ g.status = 'done'; g.winner = st.winner; g.ended = Date.now(); }
   saveGames(); renderGame();
-  if (st.done) toast('🏆 ' + (st.winner ? playerById(st.winner).name + ' gewinnt!' : 'Spiel beendet'));
+  if (st.done) toast(endText(g, st));
   else if (rec && rec.note) toast(rec.note);
 }
 function addDart(s, m){
@@ -1216,6 +1315,7 @@ function addDart(s, m){
     const before = replayGen(g); if (before.done) return;
     const pid = g.players[before.cur], E = MODES[g.mode];
     g.pending.push([s, m]); dartMod = 1;
+    if (g.mode === 'cricket') g.shortPad = true; // kleines Tastenfeld: nicht fürs Trefferbild
     const st = replayGen(g);
     if (st.done || g.pending.length === 3 || (E.isOut && E.isOut(st, pid))) commitGen(g, { d:g.pending.slice() });
     else { g.updated = Date.now(); saveGames(); renderGame(); }
@@ -1298,7 +1398,7 @@ const ACTIONS = {
     const v = await ask('Spiel', gameLabel(g), [{ label:'Regeln anzeigen', value:'rules' }, { label:'Spiel pausieren', value:'pause' }, { label:'Abbrechen, Statistik behalten', value:'abort' }, { label:'Abbrechen und löschen', cls:'dan', value:'del' }, { label:'Zurück', value:null }]);
     if (v === 'rules') ask(MODES[modeOf(g)].label, MODES[modeOf(g)].rules, [{ label:'OK', cls:'pri' }]);
     else if (v === 'pause') showTab('play');
-    else if (v === 'abort'){ g.status = 'aborted'; g.ended = Date.now(); g.pending = []; await saveGames(); showTab('play'); }
+    else if (v === 'abort'){ g.status = 'aborted'; g.ended = g.updated = Date.now(); g.pending = []; await saveGames(); showTab('play'); }
     else if (v === 'del'){ games = games.filter(x => x.id !== g.id); await saveGames(); showTab('play'); }
   },
   rematch: () => { const g = curGame(); if (!g) return; const o = g.players.slice(1).concat(g.players.slice(0, 1)); const cfg = Object.assign({}, g.cfg); delete cfg.numbers; createGame(modeOf(g), cfg, o); },
@@ -1318,7 +1418,8 @@ const ACTIONS = {
   res: b => submitResult(Number(b.dataset.v)),
   info: b => { const k = b.dataset.k; let t = INFO[k] || ''; if (k.indexOf('grp.') === 0){ const gr = k.slice(4); t += '\n\n' + MODE_ORDER.filter(m => MODES[m].group === gr).map(m => MODES[m].label + ': ' + MODE_SHORT[m]).join('\n'); }
     const title = k === 'players' ? 'Spieler' : k.indexOf('grp.') === 0 ? k.slice(4) : (b.closest('label') ? b.closest('label').textContent.replace(/i$/, '').trim() : 'Info'); ask(title, t, [{ label:'OK', cls:'pri' }]); },
-  undo: () => undo()
+  undo: () => undo(),
+  reload: () => location.reload()
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
@@ -1368,14 +1469,50 @@ function closeSheet(id){ const s = $(id); s.hidden = true; s.style.top = s.style
   if (!document.querySelector('.sheet:not([hidden])')) document.body.classList.remove('locked'); }
 
 /* ===== Start ===== */
+/* Prüft eine Partie, bevor sie in Listen und Statistik kommt: Aufbau und einmal komplett nachrechnen. */
+const ID_RE = /^[\w-]{1,64}$/;
+function validGame(g){
+  try {
+    if (!g || !ID_RE.test(g.id) || !g.cfg || typeof g.cfg !== 'object' || !Array.isArray(g.players) || !g.players.length || !g.players.every(id => ID_RE.test(id)) || !Array.isArray(g.turns)) return false;
+    if (g.mode && !MODES[g.mode]) return false;
+    const x = normGame(g), okD = d => Array.isArray(d) && d.every(a => Array.isArray(a) && Number.isInteger(a[0]) && Number.isInteger(a[1]));
+    if (!x.turns.every(t => t && (t.d ? okD(t.d) : modeOf(x) === 'g121' ? Number.isFinite(t.res) : Number.isFinite(t.t))) || !okD(x.pending)) return false;
+    if (modeOf(x) === 'x01' && !(x.cfg.start >= 2 && x.cfg.legsBo >= 1 && x.cfg.setsBo >= 1)) return false;
+    if (x.mode === 'killer' && !x.players.every(id => x.cfg.numbers && x.cfg.numbers[id])) return false;
+    replayAny(x); gameLabel(x); return true;
+  } catch(e){ return false; }
+}
+/* Sieger beendeter Partien nach aktuellen Regeln (früher gewann bei Gleichstand der erste Werfer). */
+function fixWinner(g){ if (g.status === 'done' && modeOf(g) !== 'x01'){ const st = replayGen(g); if (st.done) g.winner = st.winner; } return g; }
 (async function init(){
-  const p = await Storage.get(K_PLAYERS), g = await Storage.get(K_GAMES), s = await Storage.get(K_SETTINGS);
+  let p, g, s;
+  try { p = await Storage.get(K_PLAYERS); g = await Storage.get(K_GAMES); s = await Storage.get(K_SETTINGS); }
+  catch(e){
+    console.warn('Laden fehlgeschlagen', e);
+    $('tabbar').hidden = true;
+    $('view-play').innerHTML = '<div class="card"><b>Daten konnten nicht geladen werden</b><p class="muted">Der Gerätespeicher antwortet nicht. Deine Daten wurden nicht verändert. Lade die App neu. Hilft das nicht, schliesse sie ganz und öffne sie wieder.</p><button class="btn" data-act="reload">Neu laden</button></div>';
+    return;
+  }
   players = Array.isArray(p) ? p : [];
-  games = Array.isArray(g) ? g.map(normGame) : [];
+  let raw = Array.isArray(g) ? g : [];
   settings = Object.assign(defaultSettings(), s || {});
-  if (!s) await saveSettings();
+  let restored = false;
+  try {
+    const em = JSON.parse(localStorage.getItem(EMERGENCY_KEY) || 'null');
+    if (em && Array.isArray(em.players) && Array.isArray(em.games) && Array.isArray(em.gameIds)){
+      const ids = new Set(em.gameIds), upd = new Map(em.games.map(x => [x.id, x]));
+      players = em.players; settings = Object.assign(defaultSettings(), em.settings || {});
+      raw = raw.filter(x => !x || !x.id || ids.has(x.id) || !validGame(x)).map(x => { const u = x && upd.get(x.id); if (u) upd.delete(x.id); return u || x; }).concat([...upd.values()]);
+      restored = true;
+    }
+  } catch(e){ console.warn('Notkopie lesen', e); }
+  raw.forEach(x => { if (validGame(x)) games.push(fixWinner(normGame(x))); else badGames.push(x); });
+  storageReady = true;
+  if (restored){ await savePlayers(); await saveGames(); await saveSettings(); toast('Notkopie wiederhergestellt'); }
+  else if (!s) await saveSettings();
   prepareBackupFile();
   showTab('play');
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 })();
 window.addEventListener('load', () => { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW', e)); });
 </script>
