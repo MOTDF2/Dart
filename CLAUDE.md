@@ -4,7 +4,7 @@ Private Offline-PWA zum Zählen von Dartspielen zuhause, mit Spielerprofilen und
 
 - Repository: https://github.com/MOTDF2/Dart (öffentlich)
 - Hosting-URL: https://motdf2.github.io/Dart/
-- Stand: Phase 1–3, Version 4 (CACHE_NAME `dart-zuhause-v4`)
+- Stand: Version 5 (CACHE_NAME `dart-zuhause-v5`)
 
 ## Dateien
 | Datei | Zweck |
@@ -33,16 +33,26 @@ Private Offline-PWA zum Zählen von Dartspielen zuhause, mit Spielerprofilen und
 
 **Wichtig:** Spielstand, Legs, Sets, Bust usw. werden nie gespeichert, sondern immer per `replay(game)` (X01) bzw. `replayGen(game)` (übrige Modi, Engine in `MODES`) aus `turns` neu berechnet. Neuer Modus = Eintrag in `MODES` (init, dart/total, turnStart/turnEnd, maxRounds, isOut, score, main, sub, pad) plus `MODE_ORDER` und `MODE_METRICS`. Undo = letzte Aufnahme entfernen. Statistiken werden ebenso aus den Aufnahmen berechnet (`collectStats`).
 
+## Datensicherheit (v5, nicht wieder vereinfachen)
+- `Storage.get/set` werfen bei Fehlern, nach 3 Versuchen mit neu geöffneter Verbindung (WebKit-Bug 277615: iOS kappt die Verbindung im Hintergrund).
+- Schreibfehler → Warnung `#storageAlert` und Notkopie in `localStorage` (`dart-zuhause-notkopie`), wird beim nächsten Start eingespielt und gelöscht.
+- Lesefehler beim Start → Fehlerseite, `storageReady` bleibt `false`, es wird nichts geschrieben.
+- `validGame` prüft jede Partie beim Laden und beim Import. Nicht lesbare landen in `badGames`: unsichtbar, aber mitgespeichert.
+- `sw.js`: Neue Version übernimmt nur, wenn alle Dateien im Cache liegen.
+
 ## Backup-Format
 JSON `{app:'dart-zuhause', version:2, exported, players, games, settings}` (v2 seit den weiteren Modi; v1 wird weiterhin gelesen). Import prüft `app` und `version`, überspringt fehlerhafte Einträge, fragt vor dem Ersetzen. `lastBackup` des Geräts bleibt beim Import erhalten.
 
 ## Fachregeln
 - Legs/Sets als «Best of N» → zum Sieg nötig `floor(N/2)+1`. Leg-Anwurf rotiert mit jedem Leg.
+- Bust zählt für Averages immer 3 Pfeile (beide Eingabearten).
+- Gleichstand am Spielende: kein Sieger (`winner` null, «Unentschieden»). Alte Partien korrigiert `fixWinner` beim Laden.
+- «Bestes Leg» und «Pfeile pro Leg» getrennt nach Startpunkten und Regeln (`legKey`).
 - Bust: Rest < 0; Rest 1 bei Double-/Master-Out; Rest 0 ohne gültigen Schlusspfeil.
 - Double-In: Pfeile vor dem ersten Doppel zählen 0 (Pfeile zählen trotzdem). Bei Gesamteingabe gilt: Wert > 0 = eingestiegen.
 - Unmögliche Aufnahmen: 163, 166, 169, 172, 173, 175, 176, 178, 179, > 180.
 - Checkout-Vorschlag wird algorithmisch berechnet (wenigste Pfeile, Präferenz T20/T19, Finish D20/D16/D8…), keine feste Tabelle.
-- Checkout-Quote = Finishes ÷ Pfeile aufs Doppel. Pro Pfeil automatisch (Doppelchance = Rest gerade ≤ 40 oder 50). Bei Gesamteingabe Nachfrage beim Finish und bei Rest ≤ 50 (abschaltbar); Aufnahmen ohne Angabe zählen nicht. Näherung: Doppelversuche bei Rest > 50 innerhalb einer Gesamtaufnahme werden nicht erfasst.
+- Checkout-Quote = Finishes ÷ Pfeile aufs Doppel. Pro Pfeil automatisch (Doppelchance = Rest gerade ≤ 40 oder 50, bei Master-Out auch Triple-Rest ≤ 60). Single-Out zählt nicht. Bei Gesamteingabe Nachfrage beim Finish und bei Rest ≤ 50 (abschaltbar); Aufnahmen ohne Angabe zählen nicht. Näherung: Doppelversuche bei Rest > 50 innerhalb einer Gesamtaufnahme werden nicht erfasst.
 - Abgebrochene Partien («Statistik behalten») zählen für Average usw., nicht für Spiele/Siege.
 - Spieler werden archiviert statt gelöscht.
 - Weitere Modi immer 1 Leg. Regeln stehen im Modus-Eintrag (`rules`) und in der App (Neues Spiel, Menü ⋯ → Regeln). Gregi hat die Regeln nicht einzeln abgenommen; gewählte Standardregeln:
@@ -54,7 +64,8 @@ JSON `{app:'dart-zuhause', version:2, exported, players, games, settings}` (v2 s
   - Bob's 27: Start 27, D1–D20, Bull; Treffer +Wert, Runde ohne Treffer −Wert; optional raus bei ≤ 0.
   - 121: 9 Pfeile pro Versuch; geschafft → +1, sonst gleiche Zahl.
 - «Neues Spiel» gegliedert in Modus / Einstellungen / Spieler. Jeder Titel hat einen Info-Knopf (ⓘ); Texte in `INFO` (Schlüssel `modus.feld`, `grp.Gruppe`, `players`), Kurzbeschreibungen der Modi in `MODE_SHORT`. Neue Einstellung → auch INFO-Text ergänzen.
-- Siegquote der weiteren Modi ohne Solo-Spiele. Trefferbild nur aus Pfeil-Eingabe mit vollem Tastenfeld (X01, Cricket, Halve-It, Count Up).
+- Siegquote ohne Solo-Spiele. Trefferbild nur aus Pfeil-Eingabe mit vollem Tastenfeld (X01, Halve-It, Count Up; Cricket nur alte Partien ohne `shortPad`).
+- Nach Spielende zeigt `#pad` die Tasten Zurück / Übersicht / Revanche. Textfarbe auf Akzentfarbe immer `var(--on-accent)`.
 
 ## iOS
 - Display wach halten: Screen Wake Lock API (`updateWakeLock`), aktiv nur bei laufendem Spiel in der Spielansicht; wird bei Rückkehr in die App neu angefordert. In der iPhone-Homescreen-App erst ab iOS 18.4 (WebKit-Bug 254545), ältere iOS ohne Wirkung.
